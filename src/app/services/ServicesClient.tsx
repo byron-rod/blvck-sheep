@@ -189,8 +189,8 @@ export default function ServicesClient() {
           </h1>
           <p className="text-lg md:text-xl text-zinc-400 font-light max-w-2xl mx-auto leading-relaxed">
             {activeLanguage === "en"
-              ? "From budget-friendly daily shared shuttles to 24/7 private transfers in modern SUVs and sedans. Compare routes, schedules, and rates across Antigua, Lake Atitlán, El Paredón, Lanquín, and Guatemala City Airport."
-              : "Desde shuttles compartidos diarios y económicos hasta traslados privados 24/7 en SUVs y sedanes modernos. Compara rutas, horarios y tarifas entre Antigua, Lago de Atitlán, El Paredón, Lanquín y el Aeropuerto."}
+              ? "From budget-friendly daily shared shuttles to 24/7 private transfers in modern SUVs and sedans."
+              : "Desde shuttles compartidos diarios y económicos hasta traslados privados 24/7 en SUVs y sedanes modernos. "}
           </p>
         </div>
       </section>
@@ -844,7 +844,7 @@ export default function ServicesClient() {
                     href={waLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full md:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-white text-black hover:bg-zinc-200 text-[11px] uppercase tracking-wider font-semibold transition-colors shrink-0"
+                    className="w-full md:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full border border-white/25 text-white hover:bg-white hover:text-black text-[11px] uppercase tracking-wider font-semibold transition-colors shrink-0"
                   >
                     <span>
                       {activeLanguage === "en" ? "Book" : "Reservar"}
@@ -890,7 +890,7 @@ export default function ServicesClient() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-4 rounded-full border border-white/20 hover:bg-white hover:text-black text-white text-[11px] uppercase tracking-wider font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-4 rounded-full bg-white text-black hover:bg-zinc-200 text-[11px] uppercase tracking-wider font-semibold transition-colors"
               >
                 <span>
                   {activeLanguage === "en"
