@@ -13,33 +13,40 @@ const inter = Inter({
   axes: ["opsz"],
 });
 
-// 1. OPTIMIZACIÓN SEO: Movimos los meta tags manuales al objeto nativo de Next.js
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.blvck-sheep.com"), // <-- ESTA ES LA LÍNEA MÁGICA
-  title: "Blvck Sheep | Tourist Services in Guatemala",
+  metadataBase: new URL("https://www.blvck-sheep.com"),
+  title: {
+    default: "Blvck Sheep | Guatemala Shuttles & Private Transfers",
+    template: "%s | Blvck Sheep Guatemala Shuttles",
+  },
   description:
-    "Explore Guatemala in comfort. Blvck Sheep offers a more exclusive, reliable, and comfortable transportation to top destinations like Antigua, Lake Atitlan, Lanquin, and El Paredon. Redefining travel in Guatemala with custom itineraries, and exclusive services. Travel differently.",
+    "Book reliable shared shuttles and 24/7 private transfers across Guatemala. Daily routes between Guatemala City Airport (GUA), Antigua, Lake Atitlán (Panajachel), El Paredón, and Lanquín (Semuc Champey). Travel differently in modern, comfortable vehicles.",
   keywords:
-    "Guatemala travel, luxury shuttles Guatemala, custom itineraries Guatemala, itinerary planning Guatemala, private transfers Lake Atitlan, premium transit Antigua, hybrid transport Guatemala, VIP travel Guatemala, Guatemala vacation planning, tourist transportation Guatemala, Blvck Sheep",
+    "shuttles guatemala, guatemala shuttles, private transfers guatemala, shuttle from guatemala city airport to antigua, shuttle antigua to lake atitlan, shuttle to el paredon, lanquin semuc champey shuttle, tourist transportation guatemala, Blvck Sheep Shuttles",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Blvck Sheep | Tourist Services in Guatemala",
-    description: "Explore Guatemala in comfort. Blvck Sheep offers a more exclusive, reliable, and comfortable transportation to top destinations like Antigua, Lake Atitlan, Lanquin, and El Paredon.",
+    title: "Blvck Sheep | Guatemala Shuttles & Private Transfers",
+    description:
+      "Book reliable shared shuttles and 24/7 private transfers across Guatemala: Antigua, Lake Atitlán, Guatemala City Airport, El Paredón, and Lanquín.",
     url: "https://www.blvck-sheep.com",
-    siteName: "Blvck Sheep",
+    siteName: "Blvck Sheep Shuttles",
     images: [
       {
-        url: "/blvcksheeplogo.jpg", // Ahora Next.js sabe que esto es https://www.blvck-sheep.com/blvcksheeplogo.jpg
+        url: "/blvcksheeplogo.jpg",
         width: 500,
         height: 500,
-        alt: "Blvck Sheep Shuttles logo",
+        alt: "Blvck Sheep Guatemala Shuttles logo",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Blvck Sheep | Tourist Services in Guatemala",
-    description: "Explore Guatemala in comfort. Blvck Sheep offers a more exclusive, reliable, and comfortable transportation to top destinations like Antigua, Lake Atitlan, Lanquin, and El Paredon.",
+    title: "Blvck Sheep | Guatemala Shuttles & Private Transfers",
+    description:
+      "Reliable shared shuttles and 24/7 private transfers across Guatemala: Antigua, Lake Atitlán, Airport (GUA), El Paredón, and Lanquín.",
     images: ["/blvcksheeplogo.jpg"],
   },
 };
@@ -52,64 +59,133 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Structured Data (Local Business) */}
+        {/* Structured Data (TravelAgency & Shuttle Service + FAQPage) */}
         <Script
           id="structured-data-transportation"
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "LocalBusiness",
-              name: "Blvck Sheep Shuttles",
-              description: "Explore Guatemala in comfort. Blvck Sheep offers a more exclusive, reliable, and comfortable transportation to top destinations like Antigua, Lake Atitlan, Lanquin, and El Paredon.",
-              url: "https://www.blvck-sheep.com",
-              logo: "https://www.blvck-sheep.com/blvcksheeplogo.jpg",
-              sameAs: [
-                "https://www.instagram.com/blvcksheepgt",
-                "https://www.facebook.com/blvcksheepgt",
-                "https://www.tiktok.com/@blvcksheepgt",
-              ],
-              contactPoint: {
-                "@type": "ContactPoint",
-                telephone: "+50255116881",
-                contactType: "Customer Service",
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": ["TravelAgency", "LocalBusiness"],
+                name: "Blvck Sheep Shuttles Guatemala",
+                alternateName: "Blvck Sheep Tourist & Shuttle Services",
+                description:
+                  "Shared shuttles and 24/7 private transfers across Guatemala connecting Guatemala City Airport (GUA), Antigua Guatemala, Lake Atitlán (Panajachel & San Pedro), El Paredón, Lanquín (Semuc Champey), and Flores (Tikal).",
+                url: "https://www.blvck-sheep.com",
+                logo: "https://www.blvck-sheep.com/blvcksheeplogo.jpg",
+                sameAs: [
+                  "https://www.instagram.com/blvcksheepgt",
+                  "https://www.facebook.com/blvcksheepgt",
+                  "https://www.tiktok.com/@blvcksheepgt",
+                ],
+                contactPoint: {
+                  "@type": "ContactPoint",
+                  telephone: "+50255116881",
+                  contactType: "Customer Service",
+                  availableLanguage: ["English", "Spanish"],
+                },
+                areaServed: {
+                  "@type": "Country",
+                  name: "Guatemala",
+                },
+                priceRange: "$$",
+                hasOfferCatalog: {
+                  "@type": "OfferCatalog",
+                  name: "Guatemala Shuttles & Private Transfers",
+                  itemListElement: [
+                    {
+                      "@type": "Offer",
+                      itemOffered: {
+                        "@type": "Service",
+                        name: "Guatemala City Airport (GUA) to Antigua Shuttle & Private Transfer",
+                        description:
+                          "Daily shared shuttles and 24/7 private transfers from La Aurora International Airport (GUA) to Antigua Guatemala.",
+                        category: "Shuttle Service",
+                      },
+                    },
+                    {
+                      "@type": "Offer",
+                      itemOffered: {
+                        "@type": "Service",
+                        name: "Antigua to Lake Atitlán (Panajachel) Shuttle & Private Transfer",
+                        description:
+                          "Daily shared shuttles and private transfers from Antigua Guatemala to Panajachel and Lake Atitlán.",
+                        category: "Shuttle Service",
+                      },
+                    },
+                    {
+                      "@type": "Offer",
+                      itemOffered: {
+                        "@type": "Service",
+                        name: "Guatemala City to Lake Atitlán Shuttle & Private Transfer",
+                        description:
+                          "Direct private transfers and shared shuttles from Guatemala City Airport to Panajachel, Lake Atitlán.",
+                        category: "Shuttle Service",
+                      },
+                    },
+                    {
+                      "@type": "Offer",
+                      itemOffered: {
+                        "@type": "Service",
+                        name: "Antigua & Lake Atitlán to El Paredón Surf Shuttle",
+                        description:
+                          "Daily shared shuttles and private transfers to El Paredón on Guatemala's Pacific coast.",
+                        category: "Shuttle Service",
+                      },
+                    },
+                    {
+                      "@type": "Offer",
+                      itemOffered: {
+                        "@type": "Service",
+                        name: "Antigua & Lake Atitlán to Lanquín (Semuc Champey) Shuttle",
+                        description:
+                          "Daytime and overnight shuttles and private transfers to Lanquín and Semuc Champey.",
+                        category: "Shuttle Service",
+                      },
+                    },
+                  ],
+                },
               },
-              areaServed: "GT",
-              priceRange: "$$",
-              hasOfferCatalog: {
-                "@type": "OfferCatalog",
-                name: "Shuttle Services",
-                itemListElement: [
+              {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: [
                   {
-                    "@type": "Offer",
-                    itemOffered: {
-                      "@type": "Service",
-                      name: "Antigua to Lake Atitlan",
-                      description: "Shuttle services from Antigua to Panajachel",
-                      category: "Shuttle Service",
+                    "@type": "Question",
+                    name: "How do I book a shuttle or private transfer in Guatemala with Blvck Sheep?",
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: "You can book your shared shuttle or 24/7 private transfer directly via WhatsApp at +502 5511 6881. Choose your route, confirm your departure time, and pay securely online via Visa or Mastercard.",
                     },
                   },
                   {
-                    "@type": "Offer",
-                    itemOffered: {
-                      "@type": "Service",
-                      name: "Guatemala City to Lake Atitlan",
-                      description: "Shuttle services from Guatemala City to Panajachel",
-                      category: "Shuttle Service",
+                    "@type": "Question",
+                    name: "What are the most popular shuttle routes in Guatemala?",
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: "Our most popular daily shuttle and private transfer routes connect Guatemala City Airport (GUA), Antigua Guatemala, Lake Atitlán (Panajachel, San Pedro, San Marcos), El Paredón on the Pacific Coast, Lanquín (Semuc Champey), and Flores (Tikal).",
                     },
                   },
                   {
-                    "@type": "Offer",
-                    itemOffered: {
-                      "@type": "Service",
-                      name: "Antigua to El Paredon",
-                      description: "Shuttle services from Antigua to El Paredon",
-                      category: "Shuttle Service",
+                    "@type": "Question",
+                    name: "What is the difference between shared shuttles and private transfers in Guatemala?",
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: "Shared shuttles operate on fixed daily departure schedules with minivans for budget-conscious travelers, while our Private Transfers operate 24/7 in modern SUVs and sedans with direct door-to-door pickup at the exact time you choose.",
+                    },
+                  },
+                  {
+                    "@type": "Question",
+                    name: "What is your cancellation and schedule change policy?",
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: "Cancellations or schedule modifications requested at least 24 hours before your scheduled departure qualify for a full refund or rescheduling.",
                     },
                   },
                 ],
               },
-            }),
+            ]),
           }}
         />
         

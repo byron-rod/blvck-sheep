@@ -22,11 +22,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${destination.title} - Black Sheep Tourist Services`,
+    title: `${destination.title} Travel Guide & Shuttles in Guatemala`,
     description: destination.overview.substring(0, 160),
+    alternates: {
+      canonical: `/destinations/${destination.id}`,
+    },
     openGraph: {
-      title: `${destination.title} - Black Sheep Tourist Services`,
+      title: `${destination.title} Travel Guide & Shuttles | Blvck Sheep Guatemala`,
       description: destination.overview.substring(0, 160),
+      url: `https://www.blvck-sheep.com/destinations/${destination.id}`,
       images: [{ url: destination.heroImage }],
     },
   };

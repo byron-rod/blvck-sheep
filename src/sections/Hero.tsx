@@ -7,15 +7,15 @@ const content = {
   en: {
     badge: "Explore Guatemala in Comfort",
     title: "Blvck Sheep",
-    subtitle: "Tourist & Shuttle",
-    highlight: " Services",
+    subtitle: "Guatemala Shuttles",
+    highlight: " & Private Transfers",
     cta: "Book Your Ride Now",
   },
   es: {
     badge: "Explora Guatemala con Comodidad",
     title: "Blvck Sheep",
-    subtitle: "Tourist & Shuttle",
-    highlight: " Services",
+    subtitle: "Shuttles en Guatemala",
+    highlight: " y Transporte Privado",
     cta: "Reserva Tu Viaje Ahora",
   },
 };
@@ -39,15 +39,17 @@ export default function Hero({
               {content[activeLanguage].badge}
             </div>
           </div>
-          <h1 className="text-[5.5rem] lg:text-[6.2rem] font-medium mt-10 leading-[4.3rem]">
-            {content[activeLanguage].title}
-          </h1>
-          <p className="text-start text-xl lg:text-2xl text-white mt-4 md:mt-6 font-bold">
-            {content[activeLanguage].subtitle}
-            <span className="text-gray-400">
-              {content[activeLanguage].highlight}
+          <h1 className="mt-10">
+            <span className="block text-[5.5rem] lg:text-[6.2rem] font-medium leading-[4.3rem]">
+              {content[activeLanguage].title}
             </span>
-          </p>
+            <span className="block text-start text-xl lg:text-2xl text-white mt-4 md:mt-6 font-bold">
+              {content[activeLanguage].subtitle}
+              <span className="text-gray-400">
+                {content[activeLanguage].highlight}
+              </span>
+            </span>
+          </h1>
           <Button variant="secondary" className="mt-8 font-bold flex">
             <Link
               href={whatsappLink}

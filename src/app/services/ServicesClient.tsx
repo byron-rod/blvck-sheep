@@ -117,6 +117,11 @@ export default function ServicesClient() {
       <section className="relative w-full pt-20 pb-24 px-6 overflow-hidden flex flex-col items-center justify-center text-center">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-zinc-900/40 via-black to-black pointer-events-none" />
         <div className="relative z-10 max-w-4xl mx-auto space-y-6">
+          <p className="text-xs md:text-sm uppercase tracking-[0.3em] text-zinc-400 font-medium">
+            {activeLanguage === "en"
+              ? "Guatemala Shuttles & Private Transfers"
+              : "Shuttles Compartidos y Transporte Privado en Guatemala"}
+          </p>
           <h1 className="text-5xl md:text-7xl font-light tracking-tighter text-white">
             {activeLanguage === "en"
               ? "Travel Differently."
@@ -130,8 +135,8 @@ export default function ServicesClient() {
           </h1>
           <p className="text-lg md:text-xl text-zinc-400 font-light max-w-2xl mx-auto leading-relaxed">
             {activeLanguage === "en"
-              ? "From budget-friendly shared shuttles to absolute peace of mind. Find the perfect transit solution for your journey across Guatemala."
-              : "Desde rutas compartidas accesibles hasta absoluta tranquilidad. Encuentra la solución de transporte perfecta para tu viaje por Guatemala."}
+              ? "From budget-friendly daily shared shuttles to 24/7 private transfers in modern SUVs and sedans. Compare routes, schedules, and rates across Antigua, Lake Atitlán, El Paredón, Lanquín, and Guatemala City Airport."
+              : "Desde shuttles compartidos diarios y económicos hasta traslados privados 24/7 en SUVs y sedanes modernos. Compara rutas, horarios y tarifas entre Antigua, Lago de Atitlán, El Paredón, Lanquín y el Aeropuerto."}
           </p>
         </div>
       </section>
