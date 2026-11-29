@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import blvckSheepLogo from "@/assets/images/blvck-sheep-new.png";
+import { sharedRoutes } from "@/data/pricing";
 import { useRouter } from "next/navigation";
 import { IoChevronBack, IoShareOutline } from "react-icons/io5";
 import {
@@ -14,19 +15,12 @@ import {
   Clock,
   ShieldCheck,
   Briefcase,
-  Ban,
   AlertTriangle,
   Compass,
   Star,
-  Armchair,
   Coffee,
   Wifi,
   CreditCard,
-  Map,
-  Leaf,
-  Headphones,
-  Navigation,
-  PhoneCall,
   ArrowRight,
   Check,
 } from "lucide-react";
@@ -36,6 +30,66 @@ import { useLanguage } from "@/context/LanguageContext";
 export default function ServicesClient() {
   const router = useRouter();
   const { activeLanguage, setActiveLanguage } = useLanguage();
+  const [selectedOrigin, setSelectedOrigin] = useState<string>("all");
+
+  const locationLabels: Record<string, { en: string; es: string; hub: string }> = {
+    Guate: {
+      en: "Guatemala City (GUA)",
+      es: "Ciudad de Guatemala",
+      hub: "Guate",
+    },
+    Antigua: {
+      en: "Antigua",
+      es: "Antigua",
+      hub: "Antigua",
+    },
+    Panajachel: {
+      en: "Panajachel (Atitlán)",
+      es: "Panajachel (Atitlán)",
+      hub: "Atitlan",
+    },
+    "San Pedro La Laguna": {
+      en: "San Pedro (Atitlán)",
+      es: "San Pedro (Atitlán)",
+      hub: "Atitlan",
+    },
+    Lanquin: {
+      en: "Lanquín",
+      es: "Lanquín",
+      hub: "Lanquin",
+    },
+    Flores: {
+      en: "Flores (Petén)",
+      es: "Flores (Petén)",
+      hub: "Flores",
+    },
+    "El Paredón": {
+      en: "El Paredón",
+      es: "El Paredón",
+      hub: "El Paredón",
+    },
+    Chichicastenango: {
+      en: "Chichicastenango",
+      es: "Chichicastenango",
+      hub: "Chichicastenango",
+    },
+  };
+
+  const originFilters = [
+    { key: "all", en: "All Routes", es: "Todas" },
+    { key: "Antigua", en: "Antigua", es: "Antigua" },
+    { key: "Guate", en: "Guate / Airport", es: "Guate / Aeropuerto" },
+    { key: "Atitlan", en: "Lake Atitlán", es: "Lago de Atitlán" },
+    { key: "Lanquin", en: "Lanquín", es: "Lanquín" },
+    { key: "El Paredón", en: "El Paredón", es: "El Paredón" },
+  ];
+
+  const filteredRoutes =
+    selectedOrigin === "all"
+      ? sharedRoutes
+      : sharedRoutes.filter(
+          (r) => (locationLabels[r.from]?.hub || r.from) === selectedOrigin
+        );
 
   const handleShare = async () => {
     const shareData = {
@@ -57,13 +111,13 @@ export default function ServicesClient() {
         alert(
           activeLanguage === "en"
             ? "Link copied to clipboard!"
-            : "¡Enlace copiado al portapapeles!",
+            : "¡Enlace copiado al portapapeles!"
         );
       }
     } catch (err) {
       console.error(
         activeLanguage === "en" ? "Error sharing:" : "Error al compartir:",
-        err,
+        err
       );
     }
   };
@@ -292,7 +346,6 @@ export default function ServicesClient() {
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </section>
@@ -302,15 +355,17 @@ export default function ServicesClient() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16 max-w-3xl mx-auto flex flex-col items-center">
             <div className="relative w-28 h-28 mb-8">
-              <Image 
-                src={blvckSheepLogo} 
-                alt="Blvck Sheep Logo" 
-                fill 
+              <Image
+                src={blvckSheepLogo}
+                alt="Blvck Sheep Logo"
+                fill
                 className="object-contain"
               />
             </div>
             <h2 className="text-3xl md:text-5xl font-light tracking-tight text-white mb-4">
-              {activeLanguage === "en" ? "The Blvck Sheep Standard" : "The Blvck Sheep Standard"}
+              {activeLanguage === "en"
+                ? "The Blvck Sheep Standard"
+                : "The Blvck Sheep Standard"}
             </h2>
             <p className="text-zinc-400 font-light text-xl">
               {activeLanguage === "en"
@@ -320,54 +375,54 @@ export default function ServicesClient() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* Pillar 1 */}
             <div className="bg-zinc-900/20 rounded-2xl p-8 hover:bg-zinc-900/40 transition-colors duration-500">
               <Compass strokeWidth={1} className="w-10 h-10 text-zinc-300 mb-6" />
               <h3 className="text-xl font-medium text-white mb-4">
-                {activeLanguage === "en" ? "Custom-Tailored Design" : "Diseño a Medida"}
+                {activeLanguage === "en"
+                  ? "Custom-Tailored Design"
+                  : "Diseño a Medida"}
               </h3>
               <p className="text-sm text-zinc-400 font-light leading-relaxed">
-                {activeLanguage === "en" 
-                  ? "We optimize your itinerary's logistics so you can make the most of every destination, with perfect timing and zero stress." 
+                {activeLanguage === "en"
+                  ? "We optimize your itinerary's logistics so you can make the most of every destination, with perfect timing and zero stress."
                   : "Ayudamos a optimizar la logística de tu itinerario para que puedas aprovechar cada destino al máximo, con los tiempos perfectos y sin estrés."}
               </p>
             </div>
 
-            {/* Pillar 2 */}
             <div className="bg-zinc-900/20 rounded-2xl p-8 hover:bg-zinc-900/40 transition-colors duration-500">
               <Star strokeWidth={1} className="w-10 h-10 text-zinc-300 mb-6" />
               <h3 className="text-xl font-medium text-white mb-4">
-                {activeLanguage === "en" ? "Curated Experiences" : "Experiencias Únicas"}
+                {activeLanguage === "en"
+                  ? "Curated Experiences"
+                  : "Experiencias Únicas"}
               </h3>
               <p className="text-sm text-zinc-400 font-light leading-relaxed">
-                {activeLanguage === "en" 
-                  ? "We design your trip around your time and budget, recommending only the best-vetted hotels, activities, and local gastronomy." 
+                {activeLanguage === "en"
+                  ? "We design your trip around your time and budget, recommending only the best-vetted hotels, activities, and local gastronomy."
                   : "Diseñamos tu viaje según tu tiempo y presupuesto, recomendando únicamente las mejores opciones probadas de hoteles, actividades y gastronomía local."}
               </p>
             </div>
 
-            {/* Pillar 3 */}
             <div className="bg-zinc-900/20 rounded-2xl p-8 hover:bg-zinc-900/40 transition-colors duration-500">
               <MapPin strokeWidth={1} className="w-10 h-10 text-zinc-300 mb-6" />
               <h3 className="text-xl font-medium text-white mb-4">
                 {activeLanguage === "en" ? "Express Detours" : "Desvios Express"}
               </h3>
               <p className="text-sm text-zinc-400 font-light leading-relaxed">
-                {activeLanguage === "en" 
-                  ? "The journey is as important as the destination. We offer strategic stops and en-route options to visit points of interest." 
+                {activeLanguage === "en"
+                  ? "The journey is as important as the destination. We offer strategic stops and en-route options to visit points of interest."
                   : "El viaje es tan importante como el destino. Ofrecemos paradas estratégicas y opciones en ruta para que puedas visitar puntos de interés."}
               </p>
             </div>
 
-            {/* Pillar 4 */}
             <div className="bg-zinc-900/20 rounded-2xl p-8 hover:bg-zinc-900/40 transition-colors duration-500">
               <Sparkle strokeWidth={1} className="w-10 h-10 text-zinc-300 mb-6" />
               <h3 className="text-xl font-medium text-white mb-4">
                 {activeLanguage === "en" ? "Total Comfort" : "Comodidad Total"}
               </h3>
               <p className="text-sm text-zinc-400 font-light leading-relaxed">
-                {activeLanguage === "en" 
-                  ? "Travel relaxed in our comfortable SUVs or Sedans. Our professional drivers are dedicated to assisting you with every detail on the road." 
+                {activeLanguage === "en"
+                  ? "Travel relaxed in our comfortable SUVs or Sedans. Our professional drivers are dedicated to assisting you with every detail on the road."
                   : "Viaja relajado en nuestras cómodas SUVs o Sedanes. Nuestros conductores profesionales están dedicados a asistirte en cada detalle de tu ruta."}
               </p>
             </div>
@@ -375,7 +430,7 @@ export default function ServicesClient() {
         </div>
       </section>
 
-      {/* --- NUEVA SECCIÓN: BENTO BOX DE TÉRMINOS (The Essentials) --- */}
+      {/* --- SECCIÓN: BENTO BOX DE TÉRMINOS (The Essentials) --- */}
       <section className="relative w-full py-20 px-6 border-t border-zinc-900 bg-zinc-950/30">
         <div className="max-w-7xl mx-auto">
           <div className="mb-12">
@@ -389,76 +444,76 @@ export default function ServicesClient() {
             </p>
           </div>
 
-          {/* Bento Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 auto-rows-min">
-
-             {/* Box 1: Private Transit (2 cols) */}
             <div className="md:col-span-2 bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 md:p-8 hover:bg-zinc-900/60 transition-colors">
               <div className="flex items-center gap-3 mb-4">
                 <ShieldCheck className="w-6 h-6 text-zinc-600" />
                 <h3 className="text-xl font-medium text-white">
-                  {activeLanguage === "en" ? "Blvck Sheep: Private Transit" : "Blvck Sheep: Viajes Privados"}
+                  {activeLanguage === "en"
+                    ? "Blvck Sheep: Private Transit"
+                    : "Blvck Sheep: Viajes Privados"}
                 </h3>
               </div>
-              
+
               <ul className="space-y-3">
                 <li className="flex items-start gap-2 text-zinc-400 text-sm">
                   <span className="text-zinc-500 mt-0.5">•</span>
                   <span>
-                    {activeLanguage === "en" 
-                      ? "Total control, our personalized service." 
+                    {activeLanguage === "en"
+                      ? "Total control, our personalized service."
                       : "Control total, nuestro servicio personalizado."}
                   </span>
                 </li>
                 <li className="flex items-start gap-2 text-zinc-400 text-sm">
                   <span className="text-zinc-500 mt-0.5">•</span>
                   <span>
-                    {activeLanguage === "en" 
-                      ? "Direct door-to-door for pick-ups and drop-offs." 
+                    {activeLanguage === "en"
+                      ? "Direct door-to-door for pick-ups and drop-offs."
                       : "Servicio directo puerta a puerta para abordajes y llegadas."}
                   </span>
                 </li>
                 <li className="flex items-start gap-2 text-zinc-400 text-sm">
                   <span className="text-zinc-500 mt-0.5">•</span>
                   <span>
-                    {activeLanguage === "en" 
-                      ? "Zero wait times for other passengers." 
+                    {activeLanguage === "en"
+                      ? "Zero wait times for other passengers."
                       : "Sin tiempos de espera por otros pasajeros."}
                   </span>
                 </li>
                 <li className="flex items-start gap-2 text-zinc-400 text-sm">
                   <span className="text-zinc-500 mt-0.5">•</span>
                   <span>
-                    {activeLanguage === "en" 
-                      ? "Available 24 hours a day, this service adapts to all your needs." 
+                    {activeLanguage === "en"
+                      ? "Available 24 hours a day, this service adapts to all your needs."
                       : "Disponible 24 horas del día, este servicio se adapta a todas tus necesidades."}
                   </span>
                 </li>
                 <li className="flex items-start gap-2 text-zinc-400 text-sm">
                   <span className="text-zinc-500 mt-0.5">•</span>
                   <span>
-                    {activeLanguage === "en" 
-                      ? "Operated by our own drivers in comfortable SUVs or Sedans." 
+                    {activeLanguage === "en"
+                      ? "Operated by our own drivers in comfortable SUVs or Sedans."
                       : "Operado por nuestros propios pilotos en cómodas SUVs o Sedanes."}
                   </span>
                 </li>
                 <li className="flex items-start gap-2 text-zinc-400 text-sm">
                   <span className="text-zinc-500 mt-0.5">•</span>
                   <span>
-                    {activeLanguage === "en" 
-                      ? "Express Detours available on routes." 
+                    {activeLanguage === "en"
+                      ? "Express Detours available on routes."
                       : "Desvios Express disponibles en ruta."}
                   </span>
                 </li>
               </ul>
             </div>
 
-            {/* Box 2: Luggage Rule (1 col) - Placed next to Shared */}
             <div className="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 md:p-8 hover:bg-zinc-900/60 transition-colors flex flex-col justify-center">
               <div className="flex items-center gap-3 mb-4">
                 <Briefcase className="w-6 h-6 text-amber-900" />
                 <h3 className="text-xl font-medium text-white">
-                  {activeLanguage === "en" ? "The Luggage Rule" : "Regla de Equipaje"}
+                  {activeLanguage === "en"
+                    ? "The Luggage Rule"
+                    : "Regla de Equipaje"}
                 </h3>
               </div>
               <p className="text-zinc-400 text-sm leading-relaxed">
@@ -468,53 +523,54 @@ export default function ServicesClient() {
               </p>
             </div>
 
-            {/* Box 3: Shared Shuttles (2 cols) */}
             <div className="md:col-span-2 bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 md:p-8 hover:bg-zinc-900/60 transition-colors">
               <div className="flex items-center gap-3 mb-4">
                 <Clock className="w-6 h-6 text-yellow-600" />
                 <h3 className="text-xl font-medium text-white">
-                  {activeLanguage === "en" ? "Shared Transit Logistics" : "Logística del Viaje Compartido"}
+                  {activeLanguage === "en"
+                    ? "Shared Transit Logistics"
+                    : "Logística del Viaje Compartido"}
                 </h3>
               </div>
-              
+
               <ul className="space-y-3 mb-5">
                 <li className="flex items-start gap-2 text-zinc-400 text-sm">
                   <span className="text-yellow-600 mt-0.5">•</span>
                   <span>
-                    {activeLanguage === "en" 
-                      ? "We coordinate with external operators for shared routes." 
+                    {activeLanguage === "en"
+                      ? "We coordinate with external operators for shared routes."
                       : "Coordinamos con operadores externos para rutas compartidas."}
                   </span>
                 </li>
                 <li className="flex items-start gap-2 text-zinc-400 text-sm">
                   <span className="text-yellow-600 mt-0.5">•</span>
                   <span>
-                    {activeLanguage === "en" 
-                      ? "Pick-up and drop-off are at specific meeting points. Door-to-door service is not always guaranteed." 
+                    {activeLanguage === "en"
+                      ? "Pick-up and drop-off are at specific meeting points. Door-to-door service is not always guaranteed."
                       : "Abordaje y llegadas son en puntos específicos. No siempre hay servicio puerta a puerta."}
                   </span>
                 </li>
                 <li className="flex items-start gap-2 text-zinc-400 text-sm">
                   <span className="text-yellow-600 mt-0.5">•</span>
                   <span>
-                    {activeLanguage === "en" 
-                      ? "Please arrive at your meeting point 10 minutes before departure time." 
+                    {activeLanguage === "en"
+                      ? "Please arrive at your meeting point 10 minutes before departure time."
                       : "Estar en puntos de abordaje 10 minutos antes de la hora de salida."}
                   </span>
                 </li>
                 <li className="flex items-start gap-2 text-zinc-400 text-sm">
                   <span className="text-yellow-600 mt-0.5">•</span>
                   <span>
-                    {activeLanguage === "en" 
-                      ? "The vehicles pick up multiple people, depending on your location, wait times can vary from 10 to 90 minutes." 
+                    {activeLanguage === "en"
+                      ? "The vehicles pick up multiple people, depending on your location, wait times can vary from 10 to 90 minutes."
                       : "Los vehículos recogen a múltiples personas, dependiendo de tu ubicación, los tiempos de espera pueden variar de 10 a 90 minutos."}
                   </span>
                 </li>
                 <li className="flex items-start gap-2 text-zinc-400 text-sm">
                   <span className="text-yellow-600 mt-0.5">•</span>
                   <span>
-                    {activeLanguage === "en" 
-                      ? "Shared routes often involve connections. Departure and arrival times are approximate." 
+                    {activeLanguage === "en"
+                      ? "Shared routes often involve connections. Departure and arrival times are approximate."
                       : "Las rutas compartidas tienen conexiones. Los tiempos de salida y llegada son aproximados."}
                   </span>
                 </li>
@@ -530,27 +586,26 @@ export default function ServicesClient() {
               </div>
             </div>
 
-            {/* Box 4: Cancellations (1 col) - Placed next to Private */}
             <div className="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 md:p-8 hover:bg-zinc-900/60 transition-colors">
               <div className="flex items-center gap-3 mb-4">
                 <CreditCard className="w-6 h-6 text-green-400/80" />
                 <h3 className="text-xl font-medium text-white">
-                  {activeLanguage === "en" ? "Payments, Changes & Cancellations" : "Pagos, Cambios y Cancelaciones"}
+                  {activeLanguage === "en"
+                    ? "Payments, Changes & Cancellations"
+                    : "Pagos, Cambios y Cancelaciones"}
                 </h3>
               </div>
               <p className="text-zinc-400 text-sm leading-relaxed">
                 {activeLanguage === "en"
-                  ? "All reservation payments are processed securely via Recurrente.com with Visa or Master Card. You must cancel, change departure times or dates at least 24 hours before your scheduled departure time to qualify for a refund or for us to accomodate a schedule change. Cancellations made within 24 hours of the trip are strictly non-refundable. Last-minute schedule changes are not always possible as they may affect the logistics of other passengers."  
+                  ? "All reservation payments are processed securely via Recurrente.com with Visa or Master Card. You must cancel, change departure times or dates at least 24 hours before your scheduled departure time to qualify for a refund or for us to accomodate a schedule change. Cancellations made within 24 hours of the trip are strictly non-refundable. Last-minute schedule changes are not always possible as they may affect the logistics of other passengers."
                   : "Todos los pagos de reservaciones se procesan de forma segura a través de Recurrente.com con tarjeta Visa o Master Card. Debes cancelar, cambiar horarios de salida o fechas con al menos 24 horas de anticipación a tu salida para aplicar a un reembolso o para que podamos acomodar un cambio de horario. Las cancelaciones hechas con menos de 24 horas son estrictamente no reembolsables. Los cambios en horarios de ultima hora no siempre son posibles ya que pueden afectar la logística de otros pasajeros."}
               </p>
             </div>
-
           </div>
         </div>
       </section>
-      {/* --- FIN NUEVA SECCIÓN --- */}
 
-      {/* 3. The A La Carte Collection (Upsells for ALL tiers) */}
+      {/* 3. The A La Carte Collection */}
       <section className="relative w-full py-24 px-6 border-t border-zinc-900 bg-zinc-950/50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16 max-w-3xl mx-auto">
@@ -565,7 +620,6 @@ export default function ServicesClient() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Perk 1 */}
             <div className="bg-zinc-900/50 border border-zinc-800/50 rounded-xl p-6 hover:bg-zinc-900 hover:border-zinc-700 transition-colors duration-300 flex flex-col justify-between">
               <div>
                 <MapPin strokeWidth={1} className="w-8 h-8 text-zinc-400 mb-4" />
@@ -593,7 +647,6 @@ export default function ServicesClient() {
               </div>
             </div>
 
-            {/* Perk 2 */}
             <div className="bg-zinc-900/50 border border-zinc-800/50 rounded-xl p-6 hover:bg-zinc-900 hover:border-zinc-700 transition-colors duration-300">
               <Coffee strokeWidth={1} className="w-8 h-8 text-zinc-400 mb-4" />
               <h3 className="text-lg font-medium text-white mb-3">
@@ -608,7 +661,6 @@ export default function ServicesClient() {
               </p>
             </div>
 
-            {/* Perk 3 */}
             <div className="bg-zinc-900/50 border border-zinc-800/50 rounded-xl p-6 hover:bg-zinc-900 hover:border-zinc-700 transition-colors duration-300 flex flex-col">
               <div>
                 <Wifi strokeWidth={1} className="w-8 h-8 text-zinc-400 mb-4" />
@@ -638,6 +690,215 @@ export default function ServicesClient() {
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Compact Popular Routes, Schedules & Reference Rates (Placed after A La Carte) */}
+      <section
+        id="routes-pricing"
+        className="relative w-full py-16 px-6 border-t border-zinc-900 bg-black"
+      >
+        <div className="max-w-5xl mx-auto">
+          {/* Compact Header */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.25em] text-zinc-500 font-medium mb-2">
+                {activeLanguage === "en"
+                  ? "Most Requested Shuttle Routes"
+                  : "Rutas de Shuttle Más Solicitadas"}
+              </p>
+              <h2 className="text-2xl md:text-3xl font-light tracking-tight text-white">
+                {activeLanguage === "en"
+                  ? "Schedules & Reference Rates"
+                  : "Horarios y Tarifas de Referencia"}
+              </h2>
+            </div>
+
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-900/60 border border-zinc-800 text-[11px] text-zinc-400 self-start md:self-auto">
+              <AlertTriangle className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+              <span>
+                {activeLanguage === "en"
+                  ? "Prices in GTQ (Q) • Subject to change"
+                  : "Precios en Quetzales (Q) • Sujetos a cambios"}
+              </span>
+            </div>
+          </div>
+
+          {/* Origin Filter Pills */}
+          <div className="flex flex-wrap gap-1.5 mb-6">
+            {originFilters.map((filter) => {
+              const isActive = selectedOrigin === filter.key;
+              return (
+                <button
+                  key={filter.key}
+                  type="button"
+                  onClick={() => setSelectedOrigin(filter.key)}
+                  className={`px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-wider font-medium transition-all ${
+                    isActive
+                      ? "bg-white text-black"
+                      : "bg-zinc-900/60 text-zinc-400 border border-zinc-800 hover:border-zinc-600 hover:text-white"
+                  }`}
+                >
+                  {activeLanguage === "en" ? filter.en : filter.es}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Uniform Compact Table / List */}
+          <div className="divide-y divide-zinc-800/80 border border-zinc-800/90 rounded-2xl bg-zinc-950 overflow-hidden">
+            {filteredRoutes.map((route) => {
+              const fromName =
+                locationLabels[route.from]?.[activeLanguage] || route.from;
+              const toName =
+                locationLabels[route.to]?.[activeLanguage] || route.to;
+              const isNightRoute =
+                route.schedule.toLowerCase().includes("pm") &&
+                route.schedule.includes("11:30");
+
+              const waText =
+                activeLanguage === "en"
+                  ? `Hello! I would like to check availability and book a ride from ${fromName} to ${toName}.`
+                  : `¡Hola! Me gustaría consultar disponibilidad y reservar un viaje de ${fromName} hacia ${toName}.`;
+              const waLink = `https://wa.me/50255116881?text=${encodeURIComponent(
+                waText
+              )}`;
+
+              return (
+                <div
+                  key={route.id}
+                  className="p-4 md:px-6 md:py-3.5 hover:bg-zinc-900/40 transition-colors flex flex-col md:grid md:grid-cols-[1.7fr_1fr_1.1fr_auto] md:items-center gap-3 md:gap-4"
+                >
+                  {/* Column 1: Route & Schedule */}
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 text-sm md:text-base font-medium text-white truncate">
+                      <span className="truncate">{fromName}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
+                      <span className="truncate">{toName}</span>
+                      {isNightRoute && (
+                        <span className="px-2 py-0.5 rounded-full bg-zinc-900 border border-zinc-700 text-[10px] uppercase tracking-wider text-zinc-300 shrink-0">
+                          {activeLanguage === "en" ? "Night" : "Nocturno"}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-1.5 text-[11px] text-zinc-400 mt-0.5">
+                      <Clock className="w-3 h-3 text-zinc-500 shrink-0" />
+                      <span className="text-zinc-500">
+                        {activeLanguage === "en" ? "Shared:" : "Salidas:"}
+                      </span>
+                      <span className="text-zinc-300 font-mono truncate">
+                        {route.schedule}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Mobile Price & CTA Row / Desktop Columns 2, 3, 4 */}
+                  <div className="grid grid-cols-2 md:contents gap-3 pt-2 md:pt-0 border-t md:border-t-0 border-zinc-900">
+                    {/* Column 2: Shared Price */}
+                    <div>
+                      <p className="text-[10px] uppercase tracking-wider text-zinc-500">
+                        {activeLanguage === "en" ? "Shared" : "Compartido"}
+                      </p>
+                      <div className="flex items-baseline gap-1">
+                        <span className="text-base md:text-lg font-semibold text-white">
+                          Q{route.price}
+                        </span>
+                        <span className="text-[11px] text-zinc-500">
+                          {activeLanguage === "en" ? "/ pax" : "/ persona"}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Column 3: Private Price */}
+                    <div className="pl-3 md:pl-0 border-l md:border-l-0 border-zinc-800/80">
+                      <p className="text-[10px] uppercase tracking-wider text-zinc-500">
+                        {activeLanguage === "en"
+                          ? "Private (1–3 Pax)"
+                          : "Privado (1–3 Pax)"}
+                      </p>
+                      {route.privatePrice > 0 ? (
+                        <div className="flex items-baseline gap-1">
+                          <span className="text-base md:text-lg font-semibold text-white">
+                            Q{route.privatePrice.toLocaleString("en-US")}
+                          </span>
+                          <span className="text-[11px] text-zinc-500">
+                            {activeLanguage === "en" ? "/ vehicle" : "/ vehículo"}
+                          </span>
+                        </div>
+                      ) : (
+                        <div className="flex items-center h-6 md:h-7">
+                          <span className="text-xs font-medium text-zinc-500 uppercase tracking-wider">
+                            {activeLanguage === "en"
+                              ? "Not Available"
+                              : "No Disponible"}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Column 4: Compact Book Button (Full-width on mobile, pill on desktop) */}
+                  <a
+                    href={waLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full md:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-white text-black hover:bg-zinc-200 text-[11px] uppercase tracking-wider font-semibold transition-colors shrink-0"
+                  >
+                    <span>
+                      {activeLanguage === "en" ? "Book" : "Reservar"}
+                    </span>
+                    <ArrowRight className="w-3 h-3" />
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Compact Bottom Note & Custom Route Inquiry */}
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="md:col-span-2 bg-zinc-950 border border-zinc-800/80 rounded-xl p-4 md:p-5 flex flex-col justify-center">
+              <p className="text-xs text-zinc-400 font-light leading-relaxed">
+                <strong className="text-zinc-200 font-medium">
+                  {activeLanguage === "en" ? "Note: " : "Nota: "}
+                </strong>
+                {activeLanguage === "en"
+                  ? "Reference base rates in Quetzales (GTQ), subject to change without prior notice according to season, exact pick-up zone, or schedule. Private rates shown apply for 1–3 passengers (4+ passengers quoted via WhatsApp)."
+                  : "Tarifas base de referencia en Quetzales (GTQ), sujetas a cambios sin previo aviso según temporada, zona exacta de recogida u horario. Las tarifas privadas aplican de 1 a 3 pasajeros (4+ pasajeros se cotizan por WhatsApp)."}
+              </p>
+            </div>
+
+            <div className="bg-zinc-950 border border-zinc-800/80 rounded-xl p-4 md:p-5 flex flex-col justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-medium text-white mb-1">
+                  {activeLanguage === "en"
+                    ? "Looking for another route?"
+                    : "¿Buscas otra ruta o destino?"}
+                </h3>
+                <p className="text-xs text-zinc-400 font-light leading-relaxed">
+                  {activeLanguage === "en"
+                    ? "We operate transfers to many tourist destinations across Guatemala."
+                    : "Operamos traslados a muchos destinos turísticos en Guatemala."}
+                </p>
+              </div>
+              <a
+                href={`https://wa.me/50255116881?text=${encodeURIComponent(
+                  activeLanguage === "en"
+                    ? "Hello! I would like to get a quote for a shuttle/private route in Guatemala."
+                    : "¡Hola! Me gustaría cotizar una ruta de transporte en Guatemala que no veo en la lista."
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-4 rounded-full border border-white/20 hover:bg-white hover:text-black text-white text-[11px] uppercase tracking-wider font-semibold transition-colors"
+              >
+                <span>
+                  {activeLanguage === "en"
+                    ? "Ask for Another Price"
+                    : "Consultar Otro Precio"}
+                </span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
         </div>
