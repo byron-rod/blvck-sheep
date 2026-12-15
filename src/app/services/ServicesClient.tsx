@@ -149,7 +149,6 @@ export default function ServicesClient() {
 
       {/* 1. Cinematic Hero Section */}
       <section className="relative w-full pt-20 pb-24 px-6 overflow-hidden flex flex-col items-center justify-center text-center">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-zinc-900/40 via-black to-black pointer-events-none" />
         <div className="relative z-10 max-w-4xl mx-auto space-y-6">
           <p className="text-xs uppercase tracking-[0.3em] text-zinc-400 font-medium">
             {activeLanguage === "en"
@@ -414,7 +413,7 @@ export default function ServicesClient() {
       </section>
 
       {/* --- SECCIÓN: BENTO BOX DE TÉRMINOS (The Essentials) --- */}
-      <section className="relative w-full py-20 px-6 border-t border-zinc-900 bg-zinc-950/30">
+      <section className="relative w-full py-20 px-6 border-t border-zinc-900 bg-black">
         <div className="max-w-7xl mx-auto">
           <div className="mb-12">
             <h2 className="text-3xl font-light tracking-tight text-white mb-4">
@@ -589,7 +588,7 @@ export default function ServicesClient() {
       </section>
 
       {/* 3. The A La Carte Collection */}
-      <section className="relative w-full py-24 px-6 border-t border-zinc-900 bg-zinc-950/50">
+      <section className="relative w-full py-24 px-6 border-t border-zinc-900 bg-black">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16 max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-light tracking-tight text-white mb-4">
@@ -888,7 +887,7 @@ export default function ServicesClient() {
       </section>
 
       {/* 5. Footer / CTA */}
-      <section className="relative w-full py-32 px-6 flex flex-col items-center justify-center text-center border-t border-zinc-900 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-zinc-900/20 via-black to-black">
+      <section className="relative w-full py-32 px-6 flex flex-col items-center justify-center text-center border-t border-zinc-900 bg-black">
         <h2 className="text-4xl md:text-5xl font-light tracking-tight text-white mb-10">
           {activeLanguage === "en"
             ? "Ready to explore Guatemala?"

@@ -109,10 +109,6 @@ export default function ServiceTiers({
         id="services"
         aria-labelledby="services-heading"
       >
-        <div
-          className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-zinc-900/30 via-black to-black pointer-events-none"
-          aria-hidden="true"
-        />
         <div className="relative z-10 max-w-7xl mx-auto px-6">
           <header>
             <h2

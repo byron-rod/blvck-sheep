@@ -199,7 +199,6 @@ export default function ExpressDetoursPage() {
 
       {/* 1. Cinematic Hero Section */}
       <section className="relative w-full pt-20 pb-24 px-6 overflow-hidden flex flex-col items-center justify-center text-center">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-zinc-900/40 via-black to-black pointer-events-none" />
         <div className="relative z-10 max-w-4xl mx-auto space-y-6">
           <h1 className="text-5xl md:text-7xl font-light tracking-tighter text-white">
             {activeLanguage === "en" ? "Express Detours" : "Desvíos Express"}
@@ -246,7 +245,7 @@ export default function ExpressDetoursPage() {
       </section>
 
       {/* 3. Grid Layout for Selected Detours */}
-      <section className="relative w-full py-24 px-6 border-t border-zinc-900 bg-zinc-950/50">
+      <section className="relative w-full py-24 px-6 border-t border-zinc-900 bg-black">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16 max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-light tracking-tight text-white mb-4">
@@ -287,7 +286,7 @@ export default function ExpressDetoursPage() {
       </section>
 
       {/* 4. CTA Section */}
-      <section className="relative w-full py-32 px-6 flex flex-col items-center justify-center text-center border-t border-zinc-900 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-zinc-900/20 via-black to-black">
+      <section className="relative w-full py-32 px-6 flex flex-col items-center justify-center text-center border-t border-zinc-900 bg-black">
         <h2 className="text-4xl md:text-5xl font-light tracking-tight text-white mb-10">
           {activeLanguage === "en"
             ? "Ready to customize your route?"
