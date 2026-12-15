@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { use } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -64,10 +65,13 @@ export default function HostelDetailClient({ params }: Props) {
       {/* Cinematic Hero */}
       <section className="relative h-[85vh] w-full flex items-end pb-24 px-6 md:px-12 lg:px-24">
         <div className="absolute inset-0 z-0">
-          <img
+          <Image
             src={hostel.heroImage}
             alt={hostel.name}
-            className="w-full h-full object-cover"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
         </div>

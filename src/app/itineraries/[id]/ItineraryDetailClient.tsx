@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { use } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -127,10 +128,13 @@ export default function ItineraryDetailClient({ params }: Props) {
       {/* Cinematic Hero */}
       <header className="relative min-h-[85vh] w-full flex flex-col justify-end pb-16 pt-36 px-6 md:px-12 lg:px-24">
         <div className="absolute inset-0 z-0">
-          <img
+          <Image
             src={itinerary.heroImage}
             alt={`${itinerary.title} cover`}
-            className="w-full h-full object-cover"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
           />
           <div
             className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/20"
@@ -263,10 +267,12 @@ export default function ItineraryDetailClient({ params }: Props) {
                   className="w-full md:w-3/5"
                 >
                   <figure className="relative aspect-[3/4] md:aspect-[4/5] overflow-hidden rounded-2xl group m-0 bg-zinc-900">
-                    <img
+                    <Image
                       src={stay.image}
                       alt={`${stay.name} - ${stay.location}`}
-                      className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
+                      fill
+                      sizes="(min-width: 768px) 60vw, 100vw"
+                      className="object-cover transition-all duration-700 group-hover:scale-105"
                     />
                   </figure>
                 </motion.div>

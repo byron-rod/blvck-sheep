@@ -6,6 +6,11 @@ type Props = {
   params: Promise<{ hostelId: string }>;
 };
 
+// Pre-render every entry at build time: instant loads and fully crawlable HTML.
+export function generateStaticParams() {
+  return Array.from(new Set(hostelsData.map((item) => item.id))).map((hostelId) => ({ hostelId }));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { hostelId } = await params;
   const hostel = hostelsData.find((item) => item.id === hostelId);

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { journalData } from "@/data/journal";
@@ -66,10 +67,12 @@ export default function JournalClient() {
                 <Link href={`/journal/${post.id}`} className="group block h-full" aria-label={`Read article: ${post.title}`}>
                   <article className="flex flex-col gap-6 h-full">
                     <div className="w-full aspect-video overflow-hidden border border-transparent group-hover:border-zinc-800 transition-colors duration-500 rounded-none relative">
-                      <img
+                      <Image
                         src={post.heroImage}
                         alt=""
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+                        fill
+                        sizes="(min-width: 1200px) 33vw, (min-width: 768px) 50vw, 100vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-1000"
                       />
                       <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500" aria-hidden="true" />
                     </div>

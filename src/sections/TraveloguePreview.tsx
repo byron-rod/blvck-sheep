@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -45,9 +46,11 @@ export default function TraveloguePreview({ posts, activeLanguage = "en" }: { po
             >
               <Link href={`/journal/${post.id}`} className="group block h-full">
                 <article className="relative w-full aspect-video md:aspect-[4/5] lg:aspect-[4/3] overflow-hidden border border-zinc-900 hover:border-zinc-700 transition-colors duration-500 rounded-xl bg-zinc-900">
-                  <img
+                  <Image
                     src={post.heroImage}
                     alt={post.title}
+                    fill
+                    sizes="(min-width: 1200px) 33vw, (min-width: 768px) 50vw, 100vw"
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-500" />

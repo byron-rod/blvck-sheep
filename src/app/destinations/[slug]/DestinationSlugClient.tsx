@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { use } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -92,10 +93,13 @@ export default function DestinationSlugClient({ params }: Props) {
       <section className="relative min-h-screen w-full flex flex-col justify-end pb-12 pt-40 px-6 md:px-12 lg:px-24">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
-          <img
+          <Image
             src={destination.heroImage}
             alt={destination.title}
-            className="w-full h-full object-cover"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
           />
           {/* Magazine-style vignette gradient */}
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
@@ -212,9 +216,11 @@ export default function DestinationSlugClient({ params }: Props) {
               {destination.accommodationPortals.map((portal) => (
                 <Link key={portal.title} href={portal.link} className="block group">
                   <div className="relative aspect-[4/5] md:aspect-square overflow-hidden rounded-none">
-                    <img
+                    <Image
                       src={portal.image}
                       alt={portal.title}
+                      fill
+                      sizes="(min-width: 768px) 50vw, 100vw"
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-black/50 group-hover:bg-black/60 transition-colors duration-500" />

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
@@ -43,9 +44,12 @@ export default function CuratedAccommodations({ activeLanguage = "en" }: { activ
           {/* Card 1: Boutique Hotels */}
           <Link href="/hotels" className="group block">
             <div className="relative w-full aspect-[4/5] md:aspect-square overflow-hidden border border-transparent hover:border-zinc-800 transition-colors duration-500 rounded-3xl">
-              <img 
-                src={hotelMain.src} 
-                alt={data.card1Title} 
+              <Image
+                src={hotelMain}
+                alt={data.card1Title}
+                fill
+                placeholder="blur"
+                sizes="(min-width: 768px) 50vw, 100vw"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent" />
@@ -64,9 +68,12 @@ export default function CuratedAccommodations({ activeLanguage = "en" }: { activ
           {/* Card 2: Curated Hostels */}
           <Link href="/hostels" className="group block">
             <div className="relative w-full aspect-[4/5] md:aspect-square overflow-hidden border border-transparent hover:border-zinc-800 transition-colors duration-500 rounded-3xl">
-              <img 
-                src={hostelMain.src} 
-                alt={data.card2Title} 
+              <Image
+                src={hostelMain}
+                alt={data.card2Title}
+                fill
+                placeholder="blur"
+                sizes="(min-width: 768px) 50vw, 100vw"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent" />

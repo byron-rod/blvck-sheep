@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
@@ -65,9 +66,11 @@ export default function DestinationsClient() {
         <div className="flex flex-col gap-16">
           {filteredDestinations.map((destination) => (
             <div key={destination.id} className="relative group block w-full overflow-hidden rounded-none aspect-[16/9] md:aspect-[21/9]">
-              <img 
-                src={destination.heroImage} 
-                alt={destination.title} 
+              <Image
+                src={destination.heroImage}
+                alt={destination.title}
+                fill
+                sizes="100vw"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 "
               />
               <div className="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors duration-500" />

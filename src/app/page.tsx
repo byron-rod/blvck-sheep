@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import About from "@/sections/About";
 import CallToAction from "@/sections/CallToAction";
 import Destinations from "@/sections/Destinations";
@@ -16,20 +15,19 @@ import { journalData } from "@/data/journal";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function Home() {
-  const { activeLanguage, setActiveLanguage } = useLanguage();
-  const featuredPosts = journalData.filter(post => post.language === activeLanguage).slice(0, 3);
+  const { activeLanguage } = useLanguage();
+  const featuredPosts = journalData.filter((post) => post.language === activeLanguage).slice(0, 3);
 
   return (
     <>
-
-      <Hero activeLanguage={activeLanguage} setActiveLanguage={setActiveLanguage} />
+      <Hero activeLanguage={activeLanguage} />
+      <ServiceTiers activeLanguage={activeLanguage} />
       <About activeLanguage={activeLanguage} />
       <Features activeLanguage={activeLanguage} />
-      <ServiceTiers activeLanguage={activeLanguage} />
-      <CuratedExperiences activeLanguage={activeLanguage} />
-      <CuratedAccommodations activeLanguage={activeLanguage} />
       <Destinations activeLanguage={activeLanguage} />
       <Reviews activeLanguage={activeLanguage} />
+      <CuratedExperiences activeLanguage={activeLanguage} />
+      <CuratedAccommodations activeLanguage={activeLanguage} />
       <TraveloguePreview posts={featuredPosts} activeLanguage={activeLanguage} />
       <Faqs activeLanguage={activeLanguage} />
       <CallToAction activeLanguage={activeLanguage} />

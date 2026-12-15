@@ -4,8 +4,8 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
-  const placeId = process.env.NEXT_PUBLIC_GOOGLE_PLACE_ID;
-  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_API_KEY;
+  const placeId = process.env.GOOGLE_PLACE_ID ?? process.env.NEXT_PUBLIC_GOOGLE_PLACE_ID;
+  const apiKey = process.env.GOOGLE_API_KEY ?? process.env.NEXT_PUBLIC_GOOGLE_API_KEY;
 
   if (!placeId || !apiKey) {
     return res.status(500).json({ error: "Missing API key or place ID" });

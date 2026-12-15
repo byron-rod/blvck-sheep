@@ -56,10 +56,12 @@ export default function ItineraryCard({
       {/* Cover Image + Icon + Duration Badge */}
       <Link href={bookingUrl || "#"} className="block relative aspect-[16/10] w-full overflow-hidden bg-zinc-900">
         {heroImage && (
-          <img
+          <Image
             src={heroImage}
             alt={title}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            fill
+            sizes="(min-width: 1200px) 33vw, (min-width: 768px) 50vw, 100vw"
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-black/30 to-transparent" />

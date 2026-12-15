@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { hostelsData } from "@/data/hostels";
 
@@ -24,9 +25,11 @@ export default function HostelsPage() {
           {hostelsData.map((hostel) => (
             <Link key={hostel.id} href={`/hostels/${hostel.id}`} className="group block">
               <div className="relative w-full overflow-hidden aspect-[4/3] border border-transparent group-hover:border-zinc-800 transition-colors duration-500">
-                <img 
-                  src={hostel.heroImage} 
-                  alt={hostel.name} 
+                <Image
+                  src={hostel.heroImage}
+                  alt={hostel.name}
+                  fill
+                  sizes="(min-width: 1200px) 33vw, (min-width: 768px) 50vw, 100vw"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-500" />

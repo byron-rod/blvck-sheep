@@ -5,6 +5,7 @@ import Navbar from "@/sections/Navbar";
 import Footer from "@/sections/Footer";
 import Script from "next/script";
 import { LanguageProvider } from "@/context/LanguageContext";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -274,11 +275,12 @@ export default function RootLayout({
         <LanguageProvider>
           <Navbar />
           
-          <main id="main-content" className="flex-grow">
+          <main id="main-content" tabIndex={-1} className="flex-grow outline-none">
             {children}
           </main>
           
           <Footer />
+          <WhatsAppFloat />
         </LanguageProvider>
       </body>
     </html>

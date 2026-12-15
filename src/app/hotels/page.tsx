@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { hotelsData } from "@/data/hotels";
 
@@ -23,9 +24,11 @@ export default function HotelsIndexPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
           {hotelsData.map((hotel) => (
             <div key={hotel.id} className="relative group block w-full overflow-hidden aspect-[4/5] md:aspect-square">
-              <img 
-                src={hotel.heroImage} 
-                alt={hotel.name} 
+              <Image
+                src={hotel.heroImage}
+                alt={hotel.name}
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500" />

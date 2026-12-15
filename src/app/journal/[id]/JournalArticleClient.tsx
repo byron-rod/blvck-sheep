@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { use } from "react";
 import Link from "next/link";
 import { journalData } from "@/data/journal";
@@ -67,10 +68,13 @@ export default function JournalArticleClient({ params }: Props) {
       {/* Cinematic Hero */}
       <header className="relative h-[70vh] w-full flex items-end px-6 md:px-12 lg:px-24 pb-16">
         <div className="absolute inset-0 z-10">
-          <img
+          <Image
             src={article.heroImage}
             alt={`${article.title} cover`}
-            className="w-full h-full object-cover"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" aria-hidden="true" />
         </div>
@@ -112,9 +116,12 @@ export default function JournalArticleClient({ params }: Props) {
           if (block.type === 'image') {
             return (
               <figure key={index} className="my-14 w-full">
-                <img 
-                  src={block.url} 
-                  alt={block.caption || "Article image"} 
+                <Image
+                  src={block.url as string}
+                  alt={block.caption || "Article image"}
+                  width={1600}
+                  height={1000}
+                  sizes="(min-width: 768px) 768px, 100vw"
                   className="w-full h-auto object-cover rounded-sm"
                 />
                 {block.caption && (

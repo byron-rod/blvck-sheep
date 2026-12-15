@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 const config: Config = {
   content: [
@@ -25,6 +26,12 @@ const config: Config = {
       lg: "1200px",
     },
   },
-  plugins: [],
+  plugins: [
+    // `can-hover:` only applies on devices with a real pointer, so hover-only
+    // reveals never hide content on phones and tablets.
+    plugin(({ addVariant }) => {
+      addVariant("can-hover", "@media (hover: hover) and (pointer: fine)");
+    }),
+  ],
 };
 export default config;
