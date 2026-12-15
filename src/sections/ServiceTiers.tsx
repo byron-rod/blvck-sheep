@@ -139,7 +139,7 @@ export default function ServiceTiers({
                 {/* Content Layer */}
                 <div className="relative z-10 w-full h-full p-8 md:p-6 lg:p-8 flex flex-col justify-center items-center">
                   {/* Resting block */}
-                  <header className="flex flex-col items-center justify-center transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] transform can-hover:group-hover:-translate-y-16 lg:can-hover:group-hover:-translate-y-24 can-hover:group-hover:scale-95 origin-top w-full">
+                  <header className="flex flex-col items-center justify-center transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] transform can-hover:group-hover:-translate-y-28 md:can-hover:group-hover:-translate-y-16 lg:can-hover:group-hover:-translate-y-24 can-hover:group-hover:scale-95 origin-top w-full">
                     
                     {tier.isLogo ? (
                       <div className="relative w-24 h-24 mb-8 md:w-16 md:h-16 md:mb-4 lg:w-24 lg:h-24 lg:mb-8 transition-all duration-500 ease-in-out can-hover:group-hover:scale-75 opacity-70 can-hover:group-hover:opacity-100">

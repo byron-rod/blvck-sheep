@@ -12,7 +12,6 @@ Branch: `v2.0-redesign` · Fecha: 2026-12-14
 | Páginas de detalle pre-renderizadas (SSG) | 0 | 38 |
 | Navegación visible entre 768–1199 px | ❌ No había menú | ✅ |
 
-*La v2 pesa menos aunque ahora el hero tiene una foto a pantalla completa.*
 
 ---
 
@@ -61,26 +60,32 @@ Branch: `v2.0-redesign` · Fecha: 2026-12-14
 
 ## 2. Nuevas funcionalidades (conversión)
 
-### Hero nuevo con reserva rápida
-- Foto a pantalla completa (muelle de Panajachel) en lugar de solo texto sobre negro.
-- **Widget de cotización**: origen → destino (solo combinaciones que existen en
-  `data/pricing.ts`), fecha, viajeros, compartido/privado.
-- Muestra **precio "desde" y horarios en vivo** desde la misma tabla de precios.
-- El botón abre WhatsApp con el mensaje ya armado (ruta, fecha, pax, tipo):
-  menos ida y vuelta para cerrar la venta.
+### Hero (se mantiene el estilo all-black original)
+- Mismo diseño minimalista sobre negro, sin imágenes de fondo.
+- Toques modernos: título más grande y con tracking más cerrado, punto animado en
+  el badge, flecha en el CTA, link secundario "Cotiza al instante" que baja al
+  cotizador, y una franja discreta con las rutas diarias.
+
+### Cotizador instantáneo (`src/sections/QuickQuote.tsx`)
+- Sección propia, justo debajo de "Servicios" en el home, y también en `/services`.
+- Origen → destino (solo combinaciones que existen en `data/pricing.ts`), fecha,
+  viajeros, compartido/privado.
+- Muestra **precio "desde" y horarios en vivo** desde la misma tabla de precios:
+  actualizar `data/pricing.ts` actualiza el cotizador, la tabla y el admin.
+- El botón abre WhatsApp con el mensaje ya armado (ruta, fecha, pax, tipo).
 
 ### Botón flotante de WhatsApp
 - Aparece al hacer scroll en todas las páginas (excepto `/admin`), bilingüe.
 
 ### Medición
 - Cada clic a WhatsApp envía un evento `whatsapp_click` a GA4 / Google Ads con su
-  ubicación (`hero_quick_book`, `hero_custom_route`, `floating_button`).
+  ubicación (`hero_cta`, `quick_quote`, `quick_quote_custom_route`, `floating_button`).
   Se puede marcar como conversión en GA4.
 
 ### Orden del home
-Hero → Servicios → About → Features → Destinos → **Reseñas** → Itinerarios →
-Alojamientos → Blog → FAQ → CTA. Los servicios y las reseñas suben: lo primero que
-el visitante necesita es *qué ofrecen* y *prueba social*.
+Hero → Introducing Blvck Sheep → Servicios → **Cotizador** → Features →
+Popular Ideas → Alojamientos → Destinos → Reseñas → Blog → FAQ → CTA.
+Primero se entiende cómo funcionamos y después se cotiza.
 
 ---
 

@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
+import QuickQuote from "@/sections/QuickQuote";
 
 export default function ServicesClient() {
   const router = useRouter();
@@ -349,6 +350,9 @@ export default function ServicesClient() {
           </div>
         </div>
       </section>
+
+      {/* 2.1 Instant quote: live prices + schedules, booked via WhatsApp */}
+      <QuickQuote activeLanguage={activeLanguage} className="border-t border-zinc-900" />
 
       {/* 2.5 The Blvck Sheep Standard */}
       <section className="relative w-full py-24 px-6 bg-black border-t border-zinc-900">
