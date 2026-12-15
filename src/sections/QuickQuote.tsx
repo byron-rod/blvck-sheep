@@ -29,6 +29,10 @@ const content = {
     sharedUnit: "per person",
     privateUnit: "per vehicle (1–3 pax)",
     anyTime: "Any time, 24/7",
+    groupLabel: "Groups of 4+",
+    groupTitle: "Custom quote",
+    groupText: "Private rates cover 1–3 travelers. Message us on WhatsApp and we'll quote the right vehicle for your group.",
+    groupCta: "Get my group quote",
     cta: "Book on WhatsApp",
     allRoutes: "See all routes & prices",
     customRoute: "Different route? Ask us",
@@ -53,6 +57,10 @@ const content = {
     sharedUnit: "por persona",
     privateUnit: "por vehículo (1–3 pax)",
     anyTime: "A cualquier hora, 24/7",
+    groupLabel: "Grupos de 4+",
+    groupTitle: "Cotización a medida",
+    groupText: "Las tarifas privadas cubren de 1 a 3 viajeros. Escríbenos por WhatsApp y te cotizamos el vehículo ideal para tu grupo.",
+    groupCta: "Cotizar mi grupo",
     cta: "Reservar por WhatsApp",
     allRoutes: "Ver todas las rutas y precios",
     customRoute: "¿Otra ruta? Escríbenos",
@@ -98,6 +106,8 @@ export default function QuickQuote({
   const privateAvailable = routeOptions.some((r) => r.privatePrice > 0);
   const activeService: ServiceType = privateAvailable ? service : "shared";
   const schedule = routeOptions.map((r) => r.schedule).join(", ");
+  // Private rates are published for 1–3 travelers only; larger groups are quoted on WhatsApp.
+  const needsGroupQuote = activeService === "private" && pax >= 4;
 
   const routeText = `${placeLabel(from, activeLanguage)} → ${placeLabel(activeTo, activeLanguage)}`;
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -121,7 +131,7 @@ export default function QuickQuote({
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            trackWhatsAppClick("quick_quote");
+            trackWhatsAppClick(needsGroupQuote ? "quick_quote_group" : "quick_quote");
             window.open(whatsappHref, "_blank", "noopener,noreferrer");
           }}
           className="mx-auto mt-12 max-w-4xl rounded-3xl border border-white/15 bg-zinc-950 p-5 md:p-8"
@@ -185,7 +195,14 @@ export default function QuickQuote({
           </div>
 
           <div className="mt-6 flex flex-col gap-5 border-t border-white/10 pt-6 md:flex-row md:items-center md:justify-between">
-            {route && (
+            {route && needsGroupQuote && (
+              <div className="max-w-md">
+                <p className="text-xs uppercase tracking-[0.2em] text-zinc-500">{t.groupLabel}</p>
+                <p className="mt-1 text-3xl font-medium">{t.groupTitle}</p>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{t.groupText}</p>
+              </div>
+            )}
+            {route && !needsGroupQuote && (
               <div>
                 <p className="text-xs uppercase tracking-[0.2em] text-zinc-500">{t.priceLabel}</p>
                 <p className="mt-1 whitespace-nowrap text-4xl font-medium tabular-nums">
@@ -204,7 +221,7 @@ export default function QuickQuote({
               type="submit"
               className="group flex h-14 shrink-0 items-center justify-center gap-2 rounded-full border border-white bg-white px-8 font-semibold text-black transition-colors hover:bg-transparent hover:text-white"
             >
-              {t.cta}
+              {needsGroupQuote ? t.groupCta : t.cta}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </button>
           </div>
