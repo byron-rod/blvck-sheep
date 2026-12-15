@@ -6,6 +6,11 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
+// Pre-render every entry at build time: instant loads and fully crawlable HTML.
+export function generateStaticParams() {
+  return Array.from(new Set(destinationsData.map((item) => item.id))).map((slug) => ({ slug }));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolvedParams = await params;
   const { slug } = resolvedParams;

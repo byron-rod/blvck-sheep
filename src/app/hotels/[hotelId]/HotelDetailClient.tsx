@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { use } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -57,18 +58,21 @@ export default function HotelDetailClient({ params }: Props) {
           <IoChevronBack className="text-xl group-hover:-translate-x-1 transition-transform" />
           Back
         </button>
-        <button onClick={handleShare} className="text-xl hover:opacity-70 transition-opacity pointer-events-auto">
-          <IoShareOutline />
+        <button type="button" onClick={handleShare} aria-label="Share" className="text-xl hover:opacity-70 transition-opacity pointer-events-auto">
+          <IoShareOutline aria-hidden="true" />
         </button>
       </nav>
 
       {/* Cinematic Hero */}
       <section className="relative h-[85vh] w-full flex items-end pb-24 px-6 md:px-12 lg:px-24">
         <div className="absolute inset-0 z-0">
-          <img
+          <Image
             src={hotel.heroImage}
             alt={hotel.name}
-            className="w-full h-full object-cover"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
         </div>

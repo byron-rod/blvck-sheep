@@ -58,7 +58,7 @@ export default function QuoterPage() {
     return 0;
   };
 
-  const updateTrip = (id: string, field: keyof Trip, value: any) => {
+  const updateTrip = <K extends keyof Trip>(id: string, field: K, value: Trip[K]) => {
     setTrips(prev => prev.map(trip => {
       if (trip.id !== id) return trip;
       
@@ -102,7 +102,7 @@ export default function QuoterPage() {
     setAddons(addons.filter(a => a.id !== id));
   };
 
-  const updateAddon = (id: string, field: keyof AddOnItem, value: any) => {
+  const updateAddon = <K extends keyof AddOnItem>(id: string, field: K, value: AddOnItem[K]) => {
     setAddons(prev => prev.map(addon => {
       if (addon.id !== id) return addon;
       return { ...addon, [field]: value };
@@ -216,7 +216,7 @@ export default function QuoterPage() {
                   <label className="block text-xs text-zinc-500 mb-1">Type</label>
                   <select
                     value={trip.type}
-                    onChange={e => updateTrip(trip.id, 'type', e.target.value)}
+                    onChange={e => updateTrip(trip.id, 'type', e.target.value as Trip['type'])}
                     className="w-full bg-black border border-zinc-800 rounded-lg p-3 text-sm focus:outline-none focus:border-white appearance-none"
                   >
                     <option value="shared">Shared</option>

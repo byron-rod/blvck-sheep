@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { MotionConfig } from "framer-motion";
 
 type Language = "en" | "es";
 
@@ -32,6 +33,11 @@ export const LanguageProvider = ({ children }: { children: React.ReactNode }) =>
     }
   }, []);
 
+  // Keep <html lang> in sync so screen readers and Google read the right language.
+  useEffect(() => {
+    if (isClient) document.documentElement.lang = activeLanguage;
+  }, [activeLanguage, isClient]);
+
   const setActiveLanguage = (lang: Language) => {
     setActiveLanguageState(lang);
     try {
@@ -50,7 +56,8 @@ export const LanguageProvider = ({ children }: { children: React.ReactNode }) =>
   // Next.js ignorará las diferencias menores de texto gracias a suppressHydrationWarning en el body.
   return (
     <LanguageContext.Provider value={{ activeLanguage, setActiveLanguage }}>
-      {children}
+      {/* Respect the visitor's "reduce motion" OS setting across every framer-motion animation */}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </LanguageContext.Provider>
   );
 };

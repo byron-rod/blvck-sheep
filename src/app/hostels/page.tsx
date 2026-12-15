@@ -1,11 +1,14 @@
+import { pageMetadata } from "@/lib/seo";
+import Image from "next/image";
 import Link from "next/link";
 import { hostelsData } from "@/data/hostels";
 
-export const metadata = {
-  title: "Social Hostels - Black Sheep Services",
+export const metadata = pageMetadata({
+  title: "Best Social Hostels in Guatemala",
   description:
-    "Explore our curated selection of Guatemala's top social hostels and let us handle your shuttle transportation.",
-};
+    "Our curated selection of Guatemala's top social hostels in Antigua, Lake Atitlán, El Paredón and Lanquín. We handle your shuttle transportation.",
+  path: "/hostels",
+});
 
 export default function HostelsPage() {
   return (
@@ -16,7 +19,7 @@ export default function HostelsPage() {
             Explore & Stay in Guatemala
           </h1>
           <p className="text-zinc-400 text-lg md:text-xl font-light max-w-2xl">
-            A highly curated selection of Guatemala's most vibrant social spaces. Designed for those who travel to connect. Discover your next destination and let us engineer your arrival.
+            A highly curated selection of Guatemala&apos;s most vibrant social spaces. Designed for those who travel to connect. Discover your next destination and let us engineer your arrival.
           </p>
         </div>
 
@@ -24,9 +27,11 @@ export default function HostelsPage() {
           {hostelsData.map((hostel) => (
             <Link key={hostel.id} href={`/hostels/${hostel.id}`} className="group block">
               <div className="relative w-full overflow-hidden aspect-[4/3] border border-transparent group-hover:border-zinc-800 transition-colors duration-500">
-                <img 
-                  src={hostel.heroImage} 
-                  alt={hostel.name} 
+                <Image
+                  src={hostel.heroImage}
+                  alt={hostel.name}
+                  fill
+                  sizes="(min-width: 1200px) 33vw, (min-width: 768px) 50vw, 100vw"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-500" />

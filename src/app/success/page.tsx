@@ -1,5 +1,6 @@
 "use client";
 
+import LanguageToggle from "@/components/LanguageToggle";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -42,7 +43,7 @@ const SAMPLE_PREVIEW_RECEIPT: PaymentReceipt = {
 };
 
 export default function SuccessPage() {
-  const { activeLanguage, setActiveLanguage } = useLanguage();
+  const { activeLanguage } = useLanguage();
   const [lang, setLang] = useState<Lang>(activeLanguage || "en");
   const [receipt, setReceipt] = useState<PaymentReceipt | null>(null);
   const [isPreviewMode, setIsPreviewMode] = useState(false);
@@ -136,12 +137,6 @@ export default function SuccessPage() {
     };
   }, []);
 
-  const handleLanguageChange = (newLang: Lang) => {
-    setLang(newLang);
-    if (setActiveLanguage) {
-      setActiveLanguage(newLang);
-    }
-  };
 
   const formatAmount = (currency: string, amount: string) => {
     const num = parseFloat(amount);
@@ -348,28 +343,7 @@ export default function SuccessPage() {
       <div className="container relative mx-auto max-w-5xl py-16 md:py-24 px-6 lg:px-8">
         {/* Top Bar: Language Toggle */}
         <div className="flex justify-end mb-10 md:mb-14">
-          <div className="relative flex items-center bg-zinc-900/60 p-1 rounded-full border border-zinc-800/80 shadow-2xl backdrop-blur-xl">
-            {(["en", "es"] as const).map((l) => (
-              <button
-                key={l}
-                type="button"
-                onClick={() => handleLanguageChange(l)}
-                className={`relative px-6 py-2 text-xs font-semibold uppercase tracking-widest rounded-full transition-colors z-10 ${
-                  lang === l ? "text-black" : "text-zinc-400 hover:text-white"
-                }`}
-                aria-label={`Switch to ${l === "en" ? "English" : "Spanish"}`}
-              >
-                {lang === l && (
-                  <motion.div
-                    layoutId="active-lang-success"
-                    className="absolute inset-0 bg-white rounded-full -z-10 shadow-md"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                  />
-                )}
-                {l === "en" ? "ENG" : "ESP"}
-              </button>
-            ))}
-          </div>
+          <LanguageToggle />
         </div>
 
         <motion.div
@@ -432,7 +406,7 @@ export default function SuccessPage() {
                       <Receipt className="h-4 w-4" />
                     </div>
                     <div>
-                      <p className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium">
+                      <p className="text-xs uppercase tracking-wider text-zinc-400 font-medium">
                         {content.receiptLabels.header[lang]}
                       </p>
                       <p className="text-xs text-zinc-500">
@@ -523,7 +497,7 @@ export default function SuccessPage() {
             </p>
 
             {isPreviewMode && (
-              <p className="mt-2 text-[11px] uppercase tracking-widest text-zinc-500">
+              <p className="mt-2 text-xs uppercase tracking-widest text-zinc-500">
                 Modo Vista Previa (Datos de ejemplo)
               </p>
             )}
@@ -557,7 +531,7 @@ export default function SuccessPage() {
                         <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 group-hover:text-white group-hover:border-zinc-700 group-hover:scale-105 transition-all duration-300">
                           <IconComponent className="h-6 w-6 stroke-[1.8]" />
                         </div>
-                        <span className="text-[11px] font-medium uppercase tracking-wider text-zinc-400 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800">
+                        <span className="text-xs font-medium uppercase tracking-wider text-zinc-400 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800">
                           {card.tag[lang]}
                         </span>
                       </div>

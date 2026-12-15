@@ -386,7 +386,7 @@ export default function CareersPage() {
                         <h3 className="text-2xl font-bold tracking-tight mb-1">{role.title}</h3>
                         <p className="text-zinc-500 text-sm font-medium uppercase tracking-wider">{role.subtitle}</p>
                       </div>
-                      <Briefcase className="w-8 h-8 text-zinc-600 hidden md:block" />
+                      <Briefcase className="w-8 h-8 text-zinc-500 hidden md:block" />
                     </div>
 
                     {/* Specific Description if exists */}

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -25,12 +26,12 @@ export default function TraveloguePreview({ posts, activeLanguage = "en" }: { po
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
         {/* Header */}
         <div className="flex flex-col items-center mb-16 text-center">
-           <h2 className="text-xs uppercase tracking-[0.3em] text-zinc-500 mb-4">
+           <p className="text-xs uppercase tracking-[0.3em] text-zinc-500 mb-4">
              {data.subtitle}
-           </h2>
-           <h3 className="text-5xl md:text-6xl font-light tracking-tight text-white mb-6">
+           </p>
+           <h2 className="text-5xl md:text-6xl font-light tracking-tight text-white mb-6">
              {data.title}
-           </h3>
+           </h2>
         </div>
 
         {/* Grid */}
@@ -45,9 +46,11 @@ export default function TraveloguePreview({ posts, activeLanguage = "en" }: { po
             >
               <Link href={`/journal/${post.id}`} className="group block h-full">
                 <article className="relative w-full aspect-video md:aspect-[4/5] lg:aspect-[4/3] overflow-hidden border border-zinc-900 hover:border-zinc-700 transition-colors duration-500 rounded-xl bg-zinc-900">
-                  <img
+                  <Image
                     src={post.heroImage}
                     alt={post.title}
+                    fill
+                    sizes="(min-width: 1200px) 33vw, (min-width: 768px) 50vw, 100vw"
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-500" />
@@ -56,9 +59,9 @@ export default function TraveloguePreview({ posts, activeLanguage = "en" }: { po
                      <span className="text-xs uppercase tracking-[0.2em] font-medium text-white block mb-2">
                        {post.category}
                      </span>
-                     <h4 className="text-2xl font-bold text-white tracking-tight mb-3 leading-tight group-hover:text-zinc-200 transition-colors">
+                     <h3 className="text-2xl font-bold text-white tracking-tight mb-3 leading-tight group-hover:text-zinc-200 transition-colors">
                        {post.title}
-                     </h4>
+                     </h3>
                      <div className="flex items-center gap-3 text-xs font-medium text-white/80 uppercase tracking-widest">
                        <span>{post.publishDate}</span>
                        <span className="w-1 h-1 rounded-full bg-white" />

@@ -1,7 +1,8 @@
 "use client";
 
+import LanguageToggle from "@/components/LanguageToggle";
+import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { destinationsData } from "@/data/destinations";
 import CallToAction from "@/sections/CallToAction";
@@ -21,7 +22,7 @@ const content = {
 };
 
 export default function DestinationsClient() {
-  const { activeLanguage, setActiveLanguage } = useLanguage();
+  const { activeLanguage } = useLanguage();
   const currentContent = content[activeLanguage];
   const filteredDestinations = destinationsData.filter((d) => d.language === activeLanguage);
 
@@ -38,36 +39,17 @@ export default function DestinationsClient() {
             </p>
           </div>
 
-          <nav aria-label={activeLanguage === "en" ? "Language selector" : "Selector de idioma"} className="relative flex items-center bg-zinc-900/50 p-1 rounded-full border border-zinc-800 shrink-0">
-            {(["en", "es"] as const).map((lang) => (
-              <button
-                key={lang}
-                onClick={() => setActiveLanguage(lang)}
-                aria-label={lang === "en" ? "Switch to English" : "Cambiar a Español"}
-                aria-pressed={activeLanguage === lang}
-                className={`relative px-6 py-2.5 text-sm font-medium uppercase tracking-widest rounded-full transition-colors z-10 ${
-                  activeLanguage === lang ? "text-black" : "text-zinc-400 hover:text-white"
-                }`}
-              >
-                {activeLanguage === lang && (
-                  <motion.div
-                    layoutId={`active-lang-destinations-${lang}`} // Ensure unique layoutId to prevent animation bugs across pages
-                    className="absolute inset-0 bg-white rounded-full -z-10"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                  />
-                )}
-                {lang === "en" ? "ENG" : "ESP"}
-              </button>
-            ))}
-          </nav>
+          <LanguageToggle />
         </header>
 
         <div className="flex flex-col gap-16">
           {filteredDestinations.map((destination) => (
             <div key={destination.id} className="relative group block w-full overflow-hidden rounded-none aspect-[16/9] md:aspect-[21/9]">
-              <img 
-                src={destination.heroImage} 
-                alt={destination.title} 
+              <Image
+                src={destination.heroImage}
+                alt={destination.title}
+                fill
+                sizes="100vw"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 "
               />
               <div className="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors duration-500" />
@@ -94,7 +76,7 @@ export default function DestinationsClient() {
           <Link href="/services/detours" className="group relative block w-full overflow-hidden rounded-2xl bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950 border border-zinc-800 hover:border-zinc-500 transition-colors duration-500 p-8 md:p-12 mt-8">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 relative z-10">
               <div className="flex flex-col gap-4 max-w-2xl">
-                <span className="inline-block w-fit px-3 py-1 rounded-full border border-zinc-700 bg-zinc-900/50 text-[10px] uppercase tracking-widest text-zinc-300 font-semibold">
+                <span className="inline-block w-fit px-3 py-1 rounded-full border border-zinc-700 bg-zinc-900/50 text-xs uppercase tracking-widest text-zinc-300 font-semibold">
                   {activeLanguage === "en" ? "Experience Upgrade" : "Mejora tu Experiencia"}
                 </span>
                 <h3 className="text-2xl md:text-3xl font-light text-white tracking-tight">

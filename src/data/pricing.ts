@@ -9,7 +9,7 @@ export const sharedRoutes = [
   { id: "paredon-ant", from: "El Paredón", to: "Antigua", price: 165, privatePrice: 840, schedule: "9:00am, 3:00pm" },
   { id: "ant-lanq", from: "Antigua", to: "Lanquin", price: 315, privatePrice: 2150, schedule: "8:00am" },
   { id: "ant-lanqpm", from: "Antigua", to: "Lanquin", price: 350, privatePrice: 2450, schedule: "11:30pm" },
-  { id: "sanp-lanq", from: "San Pedro La Laguna", to: "Lanquin", price: 380, privatePrice: 2750, schedule: "8:00am" },
+  { id: "sanp-lanq", from: "San Pedro La Laguna", to: "Lanquin", price: 380, privatePrice: 2750, schedule: "8:00pm" },
   { id: "lanq-flores", from: "Lanquin", to: "Flores", price: 325, privatePrice: 0, schedule: "8:00am" },
   { id: "pana-chichi", from: "Panajachel", to: "Chichicastenango", price: 225, privatePrice: 0, schedule: "8:00am (Thu & Sun)" },
 ];

@@ -470,7 +470,7 @@ export const journalData: JournalPost[] = [
       {
         type: "cta",
         value: "Ver planes de eSIM en Airalo",
-        link: "https://airalo.tpx.gr/78RgcRmp"
+        link: "https://www.airalo.com/guatemala-esim"
       },
       {
         type: "heading",
@@ -584,7 +584,7 @@ export const journalData: JournalPost[] = [
       {
         type: "cta",
         value: "View eSIM plans on Airalo",
-        link: "https://airalo.tpx.gr/78RgcRmp"
+        link: "https://www.airalo.com/guatemala-esim"
       },
       {
         type: "heading",
@@ -881,7 +881,7 @@ export const journalData: JournalPost[] = [
       {
         type: "cta",
         value: "Check Guatemala Rates on Airalo",
-        link: "https://airalo.tpx.gr/78RgcRmp" 
+        link: "https://www.airalo.com/guatemala-esim" 
       },
       {
         type: "heading",
@@ -1316,7 +1316,7 @@ export const journalData: JournalPost[] = [
       {
         type: "cta",
         value: "Consulta las tarifas para Guatemala en Airalo",
-        link: "https://airalo.tpx.gr/78RgcRmp" 
+        link: "https://www.airalo.com/guatemala-esim" 
       },
       {
         type: "heading",

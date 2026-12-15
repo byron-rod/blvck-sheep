@@ -1,5 +1,7 @@
 "use client";
 
+import LanguageToggle from "@/components/LanguageToggle";
+import Image from "next/image";
 import React, { use } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -49,7 +51,7 @@ export default function ItineraryDetailClient({ params }: Props) {
   const resolvedParams = use(params);
   const { id } = resolvedParams;
   const router = useRouter();
-  const { activeLanguage, setActiveLanguage } = useLanguage();
+  const { activeLanguage } = useLanguage();
 
   const normalizedId = id.replace(/-es$/, "");
   const t = uiText[activeLanguage];
@@ -127,10 +129,13 @@ export default function ItineraryDetailClient({ params }: Props) {
       {/* Cinematic Hero */}
       <header className="relative min-h-[85vh] w-full flex flex-col justify-end pb-16 pt-36 px-6 md:px-12 lg:px-24">
         <div className="absolute inset-0 z-0">
-          <img
+          <Image
             src={itinerary.heroImage}
             alt={`${itinerary.title} cover`}
-            className="w-full h-full object-cover"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
           />
           <div
             className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/20"
@@ -179,43 +184,7 @@ export default function ItineraryDetailClient({ params }: Props) {
               </div>
 
               {/* Language Toggle */}
-              <nav
-                aria-label={
-                  activeLanguage === "en"
-                    ? "Language selector"
-                    : "Selector de idioma"
-                }
-                className="relative flex items-center bg-zinc-900/70 backdrop-blur-md p-1 rounded-full border border-zinc-800 self-start md:self-auto shrink-0"
-              >
-                {(["en", "es"] as const).map((lang) => (
-                  <button
-                    key={lang}
-                    onClick={() => setActiveLanguage(lang)}
-                    aria-label={
-                      lang === "en" ? "Switch to English" : "Cambiar a Español"
-                    }
-                    aria-pressed={activeLanguage === lang}
-                    className={`relative px-6 py-2.5 text-sm font-medium uppercase tracking-widest rounded-full transition-colors z-10 ${
-                      activeLanguage === lang
-                        ? "text-black"
-                        : "text-zinc-400 hover:text-white"
-                    }`}
-                  >
-                    {activeLanguage === lang && (
-                      <motion.div
-                        layoutId={`active-lang-itinerary-detail-${lang}`}
-                        className="absolute inset-0 bg-white rounded-full -z-10"
-                        transition={{
-                          type: "spring",
-                          stiffness: 400,
-                          damping: 30,
-                        }}
-                      />
-                    )}
-                    {lang === "en" ? "ENG" : "ESP"}
-                  </button>
-                ))}
-              </nav>
+              <LanguageToggle />
             </div>
           </motion.div>
         </div>
@@ -263,10 +232,12 @@ export default function ItineraryDetailClient({ params }: Props) {
                   className="w-full md:w-3/5"
                 >
                   <figure className="relative aspect-[3/4] md:aspect-[4/5] overflow-hidden rounded-2xl group m-0 bg-zinc-900">
-                    <img
+                    <Image
                       src={stay.image}
                       alt={`${stay.name} - ${stay.location}`}
-                      className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
+                      fill
+                      sizes="(min-width: 768px) 60vw, 100vw"
+                      className="object-cover transition-all duration-700 group-hover:scale-105"
                     />
                   </figure>
                 </motion.div>
@@ -282,7 +253,7 @@ export default function ItineraryDetailClient({ params }: Props) {
                     className="text-sm font-mono text-zinc-500 mb-4"
                     aria-hidden="true"
                   >
-                    {String(index + 1).padStart(2, "0")} // {stay.location}
+                    {String(index + 1).padStart(2, "0")} {"//"} {stay.location}
                   </span>
                   <h3 className="text-3xl md:text-4xl font-semibold mb-6">
                     {stay.name}

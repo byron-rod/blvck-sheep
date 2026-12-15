@@ -1,5 +1,7 @@
 "use client";
 
+import LanguageToggle from "@/components/LanguageToggle";
+import Image from "next/image";
 import React, { use } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -35,7 +37,7 @@ export default function DestinationSlugClient({ params }: Props) {
   const resolvedParams = use(params);
   const { slug } = resolvedParams;
   const router = useRouter();
-  const { activeLanguage, setActiveLanguage } = useLanguage();
+  const { activeLanguage } = useLanguage();
 
   const currentContent = contentDict[activeLanguage];
 
@@ -83,8 +85,8 @@ export default function DestinationSlugClient({ params }: Props) {
                 <IoChevronBack className="text-xl group-hover:-translate-x-1 transition-transform" />
                 {currentContent.back}
               </button>
-              <button onClick={handleShare} className="text-xl hover:opacity-70 transition-opacity pointer-events-auto">
-                <IoShareOutline />
+              <button type="button" onClick={handleShare} aria-label={activeLanguage === "es" ? "Compartir" : "Share"} className="text-xl hover:opacity-70 transition-opacity pointer-events-auto">
+                <IoShareOutline aria-hidden="true" />
               </button>
             </nav>
 
@@ -92,10 +94,13 @@ export default function DestinationSlugClient({ params }: Props) {
       <section className="relative min-h-screen w-full flex flex-col justify-end pb-12 pt-40 px-6 md:px-12 lg:px-24">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
-          <img
+          <Image
             src={destination.heroImage}
             alt={destination.title}
-            className="w-full h-full object-cover"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
           />
           {/* Magazine-style vignette gradient */}
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
@@ -132,28 +137,7 @@ export default function DestinationSlugClient({ params }: Props) {
               </div>
 
               {/* Language Toggle */}
-              <nav aria-label={activeLanguage === "en" ? "Language selector" : "Selector de idioma"} className="relative flex items-center bg-zinc-900/50 p-1 rounded-full border border-zinc-800 self-start md:self-auto shrink-0 md:mb-6">
-                {(["en", "es"] as const).map((lang) => (
-                  <button
-                    key={lang}
-                    onClick={() => setActiveLanguage(lang)}
-                    aria-label={lang === "en" ? "Switch to English" : "Cambiar a Español"}
-                    aria-pressed={activeLanguage === lang}
-                    className={`relative px-6 py-2.5 text-sm font-medium uppercase tracking-widest rounded-full transition-colors z-10 ${
-                      activeLanguage === lang ? "text-black" : "text-zinc-400 hover:text-white"
-                    }`}
-                  >
-                    {activeLanguage === lang && (
-                      <motion.div
-                        layoutId={`active-lang-destinations-${lang}`} 
-                        className="absolute inset-0 bg-white rounded-full -z-10"
-                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                      />
-                    )}
-                    {lang === "en" ? "ENG" : "ESP"}
-                  </button>
-                ))}
-              </nav>
+              <LanguageToggle />
             </header>
           </motion.div>
         </div>
@@ -212,9 +196,11 @@ export default function DestinationSlugClient({ params }: Props) {
               {destination.accommodationPortals.map((portal) => (
                 <Link key={portal.title} href={portal.link} className="block group">
                   <div className="relative aspect-[4/5] md:aspect-square overflow-hidden rounded-none">
-                    <img
+                    <Image
                       src={portal.image}
                       alt={portal.title}
+                      fill
+                      sizes="(min-width: 768px) 50vw, 100vw"
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-black/50 group-hover:bg-black/60 transition-colors duration-500" />

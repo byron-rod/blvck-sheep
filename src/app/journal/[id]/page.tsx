@@ -6,6 +6,11 @@ type Props = {
   params: Promise<{ id: string }>;
 };
 
+// Pre-render every entry at build time: instant loads and fully crawlable HTML.
+export function generateStaticParams() {
+  return Array.from(new Set(journalData.map((item) => item.id))).map((id) => ({ id }));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const article = journalData.find((item) => item.id === id);

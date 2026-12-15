@@ -285,7 +285,7 @@ export default function QuotationPDF({ data, language }: Props) {
           ))}
 
           {/* Render Add-ons if any */}
-          {data.addons.map((addon, index) => (
+          {data.addons.map((addon) => (
             <View key={addon.id} style={styles.tableRow}>
               <Text style={[styles.tableCol, styles.colNo]}>
                 +

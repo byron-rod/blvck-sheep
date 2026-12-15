@@ -23,9 +23,6 @@ export const metadata: Metadata = {
     "Book reliable shared shuttles and 24/7 private transfers across Guatemala. Daily routes between Guatemala City Airport (GUA), Antigua, Lake Atitlán (Panajachel), El Paredón, and Lanquín (Semuc Champey). Travel differently in modern, comfortable vehicles.",
   keywords:
     "shuttles guatemala, guatemala shuttles, private transfers guatemala, shuttle from guatemala city airport to antigua, shuttle antigua to lake atitlan, shuttle to el paredon, lanquin semuc champey shuttle, tourist transportation guatemala, Blvck Sheep Shuttles",
-  alternates: {
-    canonical: "/",
-  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48" },
@@ -202,22 +199,6 @@ export default function RootLayout({
           }}
         />
         
-        {/* Travelpayouts Verification */}
-        <Script
-          id="travelpayouts-verification"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function () {
-                var script = document.createElement("script");
-                script.async = 1;
-                script.src = 'https://emrldtp.cc/NTE3NjUz.js?t=517653';
-                document.head.appendChild(script);
-              })();
-            `,
-          }}
-        />
-
         {/* Google Tag Manager */}
         <Script
           id="gtm-script"
@@ -274,7 +255,7 @@ export default function RootLayout({
         <LanguageProvider>
           <Navbar />
           
-          <main id="main-content" className="flex-grow">
+          <main id="main-content" tabIndex={-1} className="flex-grow outline-none">
             {children}
           </main>
           

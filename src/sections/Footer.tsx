@@ -48,7 +48,7 @@ export default function Footer() {
               {/* Column 1: Journeys */}
               <div className="flex flex-col">
                 {/* SEO: Cambiamos h4 por h3 para no saltar niveles jerárquicos */}
-                <h3 className="text-white font-semibold mb-4">Journeys</h3>
+                <h2 className="text-white font-semibold mb-4">Journeys</h2>
                 <div className="flex flex-col gap-2">
                   <Link href="/destinations" className="text-white/50 text-sm hover:text-white transition-colors">
                     Destinations
@@ -61,7 +61,7 @@ export default function Footer() {
 
               {/* Column 2: Stays */}
               <div className="flex flex-col">
-                <h3 className="text-white font-semibold mb-4">Stays</h3>
+                <h2 className="text-white font-semibold mb-4">Stays</h2>
                 <div className="flex flex-col gap-2">
                   <Link href="/hotels" className="text-white/50 text-sm hover:text-white transition-colors">
                     Accommodations
@@ -74,7 +74,7 @@ export default function Footer() {
 
               {/* Column 3: Company */}
               <div className="flex flex-col">
-                <h3 className="text-white font-semibold mb-4">{isEs ? "Empresa" : "Company"}</h3>
+                <h2 className="text-white font-semibold mb-4">{isEs ? "Empresa" : "Company"}</h2>
                 <div className="flex flex-col gap-2">
                   <Link href="/careers" className="text-white/50 text-sm hover:text-white transition-colors">
                     {isEs ? "Trabaja con Nosotros" : "Work with Us"}
@@ -148,15 +148,15 @@ export default function Footer() {
         
         {/* Affiliate Disclaimer */}
         <div className="mt-12 pt-8 border-t border-zinc-900 flex flex-col items-center justify-center text-center px-6">
-          <p className="text-[11px] text-zinc-600 font-light leading-relaxed max-w-3xl">
-            Curated with purpose. Some of the stays and experiences featured on Blvck Sheep contain affiliate links. If you reserve through them, we may earn a small commission at no extra cost to you, which directly supports our local curation and operations. In compliance with IAB Guidelines, you can learn more about affiliate marketing <a href="http://paidforadvertising.com/" target="_blank" rel="noopener noreferrer" className="underline decoration-zinc-700 hover:text-zinc-400 transition-colors" aria-label="Learn more about affiliate marketing guidelines">here</a>.
+          <p className="text-xs text-zinc-500 font-light leading-relaxed max-w-3xl">
+            Curated with purpose. Some of the stays and experiences featured on Blvck Sheep contain affiliate links. If you reserve through them, we may earn a small commission at no extra cost to you, which directly supports our local curation and operations. In compliance with IAB Guidelines, you can <a href="https://paidforadvertising.com/" target="_blank" rel="noopener noreferrer" className="underline decoration-zinc-700 hover:text-zinc-400 transition-colors">learn more about affiliate marketing</a>.
           </p>
           <p className="text-xs text-zinc-500 font-medium mt-4 tracking-widest uppercase">
             © {new Date().getFullYear()} BLVCK SHEEP. ALL RIGHTS RESERVED.
           </p>
         </div>
         
-        <div className="text-white/30 text-xs text-center justify-center mt-12">
+        <div className="text-white/60 text-xs text-center justify-center mt-12">
           Website by{" "}
           <Link
             href="https://www.inari-agency.com"

@@ -1,9 +1,12 @@
+import { pageMetadata } from "@/lib/seo";
 import JournalClient from "./JournalClient";
 
-export const metadata = {
-  title: "The Travelogue - Blvck Sheep",
-  description: "Read our latest articles, guides, and stories about exploring Guatemala.",
-};
+export const metadata = pageMetadata({
+  title: "The Travelogue: Guatemala Travel Guides & Stories",
+  description:
+    "Guatemala travel guides written by locals: safety, routes and travel times, where to eat in Antigua, Lake Atitlán villages, Acatenango and SIM cards.",
+  path: "/journal",
+});
 
 export default function JournalIndexPage() {
   return (

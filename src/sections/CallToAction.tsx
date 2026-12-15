@@ -2,6 +2,7 @@
 import { AnimationPlaybackControls, motion, useAnimate } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { WHATSAPP_NUMBER, trackWhatsAppClick } from "@/lib/whatsapp";
 
 const content = {
   en: {
@@ -20,18 +21,18 @@ export default function CallToAction({ activeLanguage = "en" }: { activeLanguage
   const [scope, animate] = useAnimate();
   const data = content[activeLanguage];
 
-  const whatsappLink = `https://wa.me/50255116881?text=${encodeURIComponent(data.message)}`;
+  const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(data.message)}`;
 
   useEffect(() => {
-    // Check if scope.current is defined before trying to animate
-    if (scope.current) {
-      animation.current = animate(
-        scope.current,
-        { x: "-50%" },
-        { duration: 30, ease: "linear", repeat: Infinity }
-      );
-    }
-  }, [animate]);
+    if (!scope.current) return;
+    animation.current = animate(
+      scope.current,
+      { x: "-50%" },
+      { duration: 30, ease: "linear", repeat: Infinity }
+    );
+    // Stop the infinite marquee when the section unmounts.
+    return () => animation.current?.stop();
+  }, [animate, scope]);
 
   useEffect(() => {
     if (animation.current) {
@@ -45,6 +46,7 @@ export default function CallToAction({ activeLanguage = "en" }: { activeLanguage
 
   return (
     <section className="py-24">
+      <h2 className="sr-only">{data.buttonText}</h2>
       <div className="overflow-x-clip p-4 flex">
         <motion.div
           ref={scope} // Attach the scope to the motion.div
@@ -52,15 +54,18 @@ export default function CallToAction({ activeLanguage = "en" }: { activeLanguage
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
+          {/* The marquee repeats the same link: only the first copy is exposed to
+              keyboard and screen-reader users, the rest are visual duplicates. */}
           {Array.from({ length: 10 }).map((_, i) => (
-            <div key={i} className="flex items-center gap-16">
-              <span>&#10038;</span>
+            <div key={i} className="flex items-center gap-16" aria-hidden={i > 0 ? true : undefined}>
+              <span aria-hidden="true">&#10038;</span>
               <Link
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
+                tabIndex={i > 0 ? -1 : undefined}
+                onClick={() => trackWhatsAppClick("footer_marquee")}
                 className="group-hover:text-blue-400"
-                aria-label="WhatsApp contact for BlackSheep Shuttles"
               >
                 {data.buttonText}
               </Link>

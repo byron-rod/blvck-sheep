@@ -1,35 +1,16 @@
 "use client";
-import { motion } from "framer-motion";
+import LanguageToggle from "@/components/LanguageToggle";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function TermsConditions() {
-  const { activeLanguage, setActiveLanguage } = useLanguage();
+  const { activeLanguage } = useLanguage();
 
   return (
     <main className="container mx-auto max-w-4xl py-24 px-6 lg:px-0">
       
       {/* Language Toggle */}
       <div className="flex justify-end mb-8">
-        <div className="relative flex items-center bg-zinc-900/50 p-1 rounded-full border border-zinc-800 self-start md:self-auto shrink-0">
-          {(["en", "es"] as const).map((lang) => (
-            <button
-              key={lang}
-              onClick={() => setActiveLanguage(lang)}
-              className={`relative px-6 py-2.5 text-sm font-medium uppercase tracking-widest rounded-full transition-colors z-10 ${
-                activeLanguage === lang ? "text-black" : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              {activeLanguage === lang && (
-                <motion.div
-                  layoutId="active-lang-terms"
-                  className="absolute inset-0 bg-white rounded-full -z-10"
-                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                />
-              )}
-              {lang === "en" ? "ENG" : "ESP"}
-            </button>
-          ))}
-        </div>
+        <LanguageToggle />
       </div>
 
       <h1 className="text-4xl font-light mb-6 text-center text-white tracking-tight">

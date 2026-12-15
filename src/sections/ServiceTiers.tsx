@@ -109,10 +109,6 @@ export default function ServiceTiers({
         id="services"
         aria-labelledby="services-heading"
       >
-        <div
-          className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-zinc-900/30 via-black to-black pointer-events-none"
-          aria-hidden="true"
-        />
         <div className="relative z-10 max-w-7xl mx-auto px-6">
           <header>
             <h2
@@ -127,22 +123,22 @@ export default function ServiceTiers({
             {data.tiers.map((tier) => (
               <article
                 key={tier.name}
-                className={`group relative aspect-[4/5] ${tier.bgRest} border ${tier.borderRest} ${tier.borderHover} overflow-hidden rounded-xl transition-all duration-500 ease-in-out cursor-pointer`}
+                className={`group relative can-hover:aspect-[4/5] ${tier.bgRest} border ${tier.borderRest} ${tier.borderHover} overflow-hidden rounded-xl transition-all duration-500 ease-in-out`}
                 aria-labelledby={`tier-${tier.name.toLowerCase().replace(/\s+/g, "-")}`}
               >
                 {/* Hover Background overlay */}
                 <div
-                  className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out ${tier.bgHover}`}
+                  className={`absolute inset-0 opacity-0 can-hover:group-hover:opacity-100 transition-opacity duration-500 ease-in-out ${tier.bgHover}`}
                   aria-hidden="true"
                 />
 
                 {/* Content Layer */}
-                <div className="relative z-10 w-full h-full p-8 md:p-4 lg:p-8 flex flex-col justify-center items-center">
+                <div className="relative z-10 w-full h-full p-8 md:p-6 lg:p-8 flex flex-col justify-center items-center">
                   {/* Resting block */}
-                  <header className="flex flex-col items-center justify-center transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] transform group-hover:-translate-y-24 md:group-hover:-translate-y-16 lg:group-hover:-translate-y-24 group-hover:scale-95 origin-top w-full">
+                  <header className="flex flex-col items-center justify-center transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] transform can-hover:group-hover:-translate-y-28 md:can-hover:group-hover:-translate-y-16 lg:can-hover:group-hover:-translate-y-24 can-hover:group-hover:scale-95 origin-top w-full">
                     
                     {tier.isLogo ? (
-                      <div className="relative w-24 h-24 mb-8 md:w-16 md:h-16 md:mb-4 lg:w-24 lg:h-24 lg:mb-8 transition-all duration-500 ease-in-out group-hover:scale-75 opacity-70 group-hover:opacity-100">
+                      <div className="relative w-24 h-24 mb-8 md:w-16 md:h-16 md:mb-4 lg:w-24 lg:h-24 lg:mb-8 transition-all duration-500 ease-in-out can-hover:group-hover:scale-75 opacity-70 can-hover:group-hover:opacity-100">
                         <Image 
                           src={blvckSheepLogo} 
                           alt="Blvck Sheep" 
@@ -154,7 +150,7 @@ export default function ServiceTiers({
                       tier.icon && (
                         <tier.icon
                           strokeWidth={1}
-                          className={`w-24 h-24 mb-8 md:w-16 md:h-16 md:mb-4 lg:w-24 lg:h-24 lg:mb-8 ${tier.textRest} transition-all duration-500 ease-in-out group-hover:scale-75 group-hover:text-white`}
+                          className={`w-24 h-24 mb-8 md:w-16 md:h-16 md:mb-4 lg:w-24 lg:h-24 lg:mb-8 ${tier.textRest} transition-all duration-500 ease-in-out can-hover:group-hover:scale-75 can-hover:group-hover:text-white`}
                           aria-hidden="true"
                           focusable="false"
                         />
@@ -163,15 +159,15 @@ export default function ServiceTiers({
 
                     <h3
                       id={`tier-${tier.name.toLowerCase().replace(/\s+/g, "-")}`}
-                      className="text-3xl md:text-xl md:mb-8 lg:text-3xl font-normal text-white tracking-tight text-center"
+                      className="text-3xl md:text-xl can-hover:md:mb-8 lg:text-3xl font-normal text-white tracking-tight text-center"
                     >
                       {tier.name}
                     </h3>
                   </header>
 
                   {/* Revealed block */}
-                  <div className="absolute left-8 right-8 md:left-4 md:right-4 lg:left-8 lg:right-8 top-1/2 md:top-[42%] lg:top-1/2 opacity-0 group-hover:opacity-100 transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-y-0 translate-y-12 pointer-events-none">
-                    <p className="text-white font-light text-[14px] md:text-xs lg:text-[14px] leading-relaxed whitespace-pre-line text-center transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] transform scale-95 group-hover:scale-100">
+                  <div className="mt-6 can-hover:mt-0 can-hover:absolute can-hover:left-8 can-hover:right-8 md:can-hover:left-4 md:can-hover:right-4 lg:can-hover:left-8 lg:can-hover:right-8 can-hover:top-1/2 md:can-hover:top-[42%] lg:can-hover:top-1/2 can-hover:opacity-0 can-hover:group-hover:opacity-100 transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] can-hover:group-hover:translate-y-0 can-hover:translate-y-12 pointer-events-none">
+                    <p className="text-zinc-300 can-hover:text-white font-light text-[15px] md:text-sm lg:text-[14px] leading-relaxed whitespace-pre-line text-center transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] transform can-hover:scale-95 can-hover:group-hover:scale-100">
                       {tier.description}
                     </p>
                   </div>

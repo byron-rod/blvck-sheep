@@ -1,11 +1,14 @@
+import { pageMetadata } from "@/lib/seo";
+import Image from "next/image";
 import Link from "next/link";
 import { hotelsData } from "@/data/hotels";
 
-export const metadata = {
-  title: "Favorite Hotels - Black Sheep Shuttle Service",
+export const metadata = pageMetadata({
+  title: "Favorite Boutique Hotels in Guatemala",
   description:
-    "Explore our curated selection of Guatemala's most beautiful hotels and accommodations.",
-};
+    "Our curated selection of Guatemala's most beautiful hotels in Antigua, Lake Atitlán, El Paredón and Petén, with door-to-door shuttle transfers.",
+  path: "/hotels",
+});
 
 export default function HotelsIndexPage() {
   return (
@@ -16,16 +19,18 @@ export default function HotelsIndexPage() {
             Favorite Hotels
           </h1>
           <p className="text-zinc-400 text-lg md:text-xl font-light max-w-2xl">
-            A handpicked collection of Guatemala's most beautifully designed properties.
+            A handpicked collection of Guatemala&apos;s most beautifully designed properties.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
           {hotelsData.map((hotel) => (
             <div key={hotel.id} className="relative group block w-full overflow-hidden aspect-[4/5] md:aspect-square">
-              <img 
-                src={hotel.heroImage} 
-                alt={hotel.name} 
+              <Image
+                src={hotel.heroImage}
+                alt={hotel.name}
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
