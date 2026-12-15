@@ -16,13 +16,13 @@ import { journalData } from "@/data/journal";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function Home() {
-  const { activeLanguage, setActiveLanguage } = useLanguage();
+  const { activeLanguage } = useLanguage();
   const featuredPosts = journalData.filter((post) => post.language === activeLanguage).slice(0, 3);
 
   return (
     <>
       {/* Order: who we are → how we work → price it → everything else */}
-      <Hero activeLanguage={activeLanguage} setActiveLanguage={setActiveLanguage} />
+      <Hero activeLanguage={activeLanguage} />
       <About activeLanguage={activeLanguage} />
       <ServiceTiers activeLanguage={activeLanguage} />
       <QuickQuote activeLanguage={activeLanguage} />

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { WHATSAPP_NUMBER, trackWhatsAppClick } from "@/lib/whatsapp";
+import LanguageToggle from "@/components/LanguageToggle";
 
 const content = {
   en: {
@@ -29,13 +30,7 @@ const content = {
 
 const ease = [0.23, 1, 0.32, 1] as const;
 
-export default function Hero({
-  activeLanguage = "en",
-  setActiveLanguage,
-}: {
-  activeLanguage?: "en" | "es";
-  setActiveLanguage: (lang: "en" | "es") => void;
-}) {
+export default function Hero({ activeLanguage = "en" }: { activeLanguage?: "en" | "es" }) {
   const t = content[activeLanguage];
   const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.message)}`;
 
@@ -96,31 +91,7 @@ export default function Hero({
             </motion.div>
           </div>
 
-          <nav
-            aria-label={activeLanguage === "en" ? "Language selector" : "Selector de idioma"}
-            className="relative flex shrink-0 items-center self-start rounded-full border border-zinc-800 bg-zinc-900/50 p-1 md:hidden"
-          >
-            {(["en", "es"] as const).map((lang) => (
-              <button
-                key={lang}
-                onClick={() => setActiveLanguage(lang)}
-                aria-label={lang === "en" ? "Switch to English" : "Cambiar a Español"}
-                aria-pressed={activeLanguage === lang}
-                className={`relative z-10 rounded-full px-6 py-2.5 text-sm font-medium uppercase tracking-widest transition-colors ${
-                  activeLanguage === lang ? "text-black" : "text-zinc-400 hover:text-white"
-                }`}
-              >
-                {activeLanguage === lang && (
-                  <motion.div
-                    layoutId="active-lang-home"
-                    className="absolute inset-0 -z-10 rounded-full bg-white"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                  />
-                )}
-                {lang === "en" ? "ENG" : "ESP"}
-              </button>
-            ))}
-          </nav>
+          <LanguageToggle className="self-start" />
         </div>
 
         {/* Route strip: a quiet line of the places we connect every day */}
