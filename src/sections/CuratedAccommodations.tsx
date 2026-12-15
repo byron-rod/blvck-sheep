@@ -31,12 +31,12 @@ export default function CuratedAccommodations({ activeLanguage = "en" }: { activ
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
         {/* Header */}
         <div className="flex flex-col items-center mb-16 text-center">
-          <h2 className="text-xs uppercase tracking-[0.3em] text-zinc-500 mb-4">
+          <p className="text-xs uppercase tracking-[0.3em] text-zinc-500 mb-4">
             {data.subtitle}
-          </h2>
-          <h3 className="text-5xl md:text-6xl lg:text-7xl font-light tracking-tight text-white">
+          </p>
+          <h2 className="text-5xl md:text-6xl lg:text-7xl font-light tracking-tight text-white">
             {data.title}
-          </h3>
+          </h2>
         </div>
 
         {/* Portals Grid */}
@@ -55,9 +55,9 @@ export default function CuratedAccommodations({ activeLanguage = "en" }: { activ
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent" />
               
               <div className="absolute inset-0 p-8 md:p-12 flex flex-col justify-end items-start text-left">
-                <h4 className="text-4xl md:text-5xl font-semibold text-white tracking-tight mb-2 group-hover:-translate-y-2 transition-transform duration-500">
+                <h3 className="text-4xl md:text-5xl font-semibold text-white tracking-tight mb-2 group-hover:-translate-y-2 transition-transform duration-500">
                   {data.card1Title}
-                </h4>
+                </h3>
                 <p className="text-zinc-300 text-lg group-hover:-translate-y-2 transition-transform duration-500 delay-75">
                   {data.card1Desc}
                 </p>
@@ -79,9 +79,9 @@ export default function CuratedAccommodations({ activeLanguage = "en" }: { activ
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent" />
               
               <div className="absolute inset-0 p-8 md:p-12 flex flex-col justify-end items-start text-left">
-                <h4 className="text-4xl md:text-5xl font-semibold text-white tracking-tight mb-2 group-hover:-translate-y-2 transition-transform duration-500">
+                <h3 className="text-4xl md:text-5xl font-semibold text-white tracking-tight mb-2 group-hover:-translate-y-2 transition-transform duration-500">
                   {data.card2Title}
-                </h4>
+                </h3>
                 <p className="text-zinc-300 text-lg group-hover:-translate-y-2 transition-transform duration-500 delay-75">
                   {data.card2Desc}
                 </p>

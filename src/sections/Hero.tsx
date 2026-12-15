@@ -101,7 +101,7 @@ export default function Hero({ activeLanguage = "en" }: { activeLanguage?: "en" 
           transition={{ duration: 0.8, delay: 0.3 }}
           className="mt-16 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm md:flex-row md:items-center md:gap-8"
         >
-          <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.25em] text-zinc-600">
+          <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.25em] text-zinc-500">
             {t.routesLabel}
           </span>
           <ul className="grid grid-cols-2 gap-y-1.5 text-zinc-400 md:flex md:flex-wrap md:gap-x-5">

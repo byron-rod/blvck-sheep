@@ -1,12 +1,14 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { hostelsData } from "@/data/hostels";
 
-export const metadata = {
-  title: "Social Hostels - Black Sheep Services",
+export const metadata = pageMetadata({
+  title: "Best Social Hostels in Guatemala",
   description:
-    "Explore our curated selection of Guatemala's top social hostels and let us handle your shuttle transportation.",
-};
+    "Our curated selection of Guatemala's top social hostels in Antigua, Lake Atitlán, El Paredón and Lanquín. We handle your shuttle transportation.",
+  path: "/hostels",
+});
 
 export default function HostelsPage() {
   return (
@@ -17,7 +19,7 @@ export default function HostelsPage() {
             Explore & Stay in Guatemala
           </h1>
           <p className="text-zinc-400 text-lg md:text-xl font-light max-w-2xl">
-            A highly curated selection of Guatemala's most vibrant social spaces. Designed for those who travel to connect. Discover your next destination and let us engineer your arrival.
+            A highly curated selection of Guatemala&apos;s most vibrant social spaces. Designed for those who travel to connect. Discover your next destination and let us engineer your arrival.
           </p>
         </div>
 

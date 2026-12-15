@@ -76,7 +76,7 @@ export default function DestinationsClient() {
           <Link href="/services/detours" className="group relative block w-full overflow-hidden rounded-2xl bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950 border border-zinc-800 hover:border-zinc-500 transition-colors duration-500 p-8 md:p-12 mt-8">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 relative z-10">
               <div className="flex flex-col gap-4 max-w-2xl">
-                <span className="inline-block w-fit px-3 py-1 rounded-full border border-zinc-700 bg-zinc-900/50 text-[10px] uppercase tracking-widest text-zinc-300 font-semibold">
+                <span className="inline-block w-fit px-3 py-1 rounded-full border border-zinc-700 bg-zinc-900/50 text-xs uppercase tracking-widest text-zinc-300 font-semibold">
                   {activeLanguage === "en" ? "Experience Upgrade" : "Mejora tu Experiencia"}
                 </span>
                 <h3 className="text-2xl md:text-3xl font-light text-white tracking-tight">

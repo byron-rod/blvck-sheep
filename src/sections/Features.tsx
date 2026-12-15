@@ -144,7 +144,7 @@ export default function Features({ activeLanguage = "en" }: { activeLanguage?: "
             className="col-span-2 lg:col-span-1 mt-2"
           >
             <div className="aspect-video flex items-center justify-center hover:scale-105 transition duration-300">
-              <p className="text-4xl md:text-[2.2rem] md:leading-[2.1rem] font-extrabold text-white/20 text-center">
+              <p className="text-4xl md:text-[2.2rem] md:leading-[2.1rem] font-extrabold text-white/40 text-center">
                 {content[activeLanguage].card3TextPart1}
                 <span className="bg-gradient-to-r from-blue-500 to-white bg-clip-text text-transparent">
                   {content[activeLanguage].card3TextPart2}

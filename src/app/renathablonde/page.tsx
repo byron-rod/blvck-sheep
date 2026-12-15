@@ -2,7 +2,7 @@
 
 // import { notFound } from "next/navigation";
 import { motion } from "framer-motion";
-import { Video, Globe, Ticket, Sparkles, ArrowRight, Gift } from "lucide-react";
+import { Ticket, Sparkles, Gift } from "lucide-react";
 import { FaInstagram, FaTiktok, FaFacebook, FaYoutube } from "react-icons/fa";
 
 import wellnessAtitlan from "@/assets/images/wellness-atitlan.png";
@@ -70,7 +70,7 @@ export default function RenathaBlondePage() {
               {/* Micro Badge Colaboración */}
               <div className="inline-flex items-center gap-2 bg-zinc-900/90 border border-zinc-800 px-4 py-1.5 rounded-full mb-6">
                 <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                <span className="text-[10px] md:text-xs uppercase tracking-[0.25em] font-semibold text-zinc-300">
+                <span className="text-xs md:text-xs uppercase tracking-[0.25em] font-semibold text-zinc-300">
                   Blvck Sheep <span className="text-zinc-500 mx-1">✕</span> Renatha Blonde
                 </span>
                 <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
@@ -181,7 +181,7 @@ export default function RenathaBlondePage() {
           className="relative max-w-3xl mx-auto mt-12 bg-gradient-to-b from-amber-950/20 via-zinc-950 to-zinc-950 border border-amber-500/40 rounded-3xl p-8 md:p-10 shadow-2xl overflow-hidden"
         >
           {/* Badge */}
-          <div className="absolute top-4 right-4 md:top-6 md:right-6 bg-amber-500 text-black text-[10px] md:text-xs font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-full">
+          <div className="absolute top-4 right-4 md:top-6 md:right-6 bg-amber-500 text-black text-xs md:text-xs font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-full">
             Sorteo Especial
           </div>
 

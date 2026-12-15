@@ -185,10 +185,12 @@ export default function ExpressDetoursPage() {
           {activeLanguage === "en" ? "Back" : "Atrás"}
         </button>
         <button
+          type="button"
           onClick={handleShare}
+          aria-label={activeLanguage === "es" ? "Compartir" : "Share"}
           className="text-xl hover:opacity-70 transition-opacity pointer-events-auto text-white"
         >
-          <IoShareOutline />
+          <IoShareOutline aria-hidden="true" />
         </button>
       </nav>
 
@@ -271,7 +273,7 @@ export default function ExpressDetoursPage() {
                     {detour.title}
                   </h3>
                   <div className="inline-flex items-center rounded-full border border-zinc-800 bg-zinc-900/50 px-3 py-1 mb-6 w-fit">
-                    <span className="text-[10px] uppercase tracking-widest text-zinc-400 font-semibold">
+                    <span className="text-xs uppercase tracking-widest text-zinc-400 font-semibold">
                       {detour.tags}
                     </span>
                   </div>

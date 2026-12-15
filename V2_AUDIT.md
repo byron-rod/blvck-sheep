@@ -87,6 +87,62 @@ Primero se entiende cómo funcionamos y después se cotiza.
 
 ---
 
+## 2.5 Auditoría SEO, accesibilidad y código limpio
+
+Medido con Lighthouse 12 (misma herramienta que usa Google PageSpeed) en 7 páginas
+clave, más un rastreo de todas las URLs del sitemap.
+
+| Página | SEO hoy (live) | SEO v2 | Accesibilidad hoy | Accesibilidad v2 |
+| --- | --- | --- | --- | --- |
+| Home | 92 | **100** | 96 | 97 |
+| /services | 92 | **100** | 89 | **100** |
+| /journal (artículo) | 85 | **100** | 96 | **100** |
+| /hotels | 85 | **100** | 96 | **100** |
+| Destinos, itinerarios, contacto | 92 | **100** | 90–94 | **100** |
+
+Rendimiento en producción hoy: LCP de 9.3 s en el home y 20.3 s en /journal (por
+imágenes sin optimizar). En v2 las páginas quedan entre 87 y 92 de rendimiento.
+
+### SEO
+- **Bug grave corregido: 13 páginas se declaraban copia del home.** El layout raíz
+  ponía `canonical: "/"` y todas las páginas sin metadata propia lo heredaban
+  (/journal, /hotels, /hostels, /contact, /itineraries, /services/detours, etc.),
+  así que Google podía dejarlas fuera del índice. Ahora cada página tiene su
+  canonical, y el del home vive solo en el home.
+- Títulos y descripciones únicos para cada página (antes había 9 páginas con el
+  mismo título y algunas decían "Black Sheep").
+- Helper `src/lib/seo.ts` (`pageMetadata`) para que toda página nueva tenga
+  canonical, Open Graph y Twitter con un solo llamado.
+- `/success` marcado `noindex`.
+- Enlace "here" del aviso de afiliados reemplazado por texto descriptivo (y https).
+- Jerarquía de encabezados corregida (h1 → h2 → h3) en /services, el footer, Stays
+  y Travelogue.
+
+### Accesibilidad (WCAG 2.1 AA)
+- Contraste: el gris de texto secundario (`zinc-500`) pasa de `#71717a` (4.3:1) a
+  `#808089` (5.4:1). Visualmente casi igual. El texto en `zinc-600` (2.7:1) pasa al
+  mismo gris.
+- Tamaño mínimo de texto: 12 px (antes había texto de 10–11 px).
+- Botones de compartir con nombre accesible ("Compartir"/"Share").
+- El marquee "Book your ride" expone un solo enlace a lectores de pantalla y teclado
+  (antes eran 10 enlaces iguales) y tiene un h2 oculto.
+- **Excepción intencional:** el texto de "Introducing Blvck Sheep" empieza en gris
+  oscuro y se ilumina al hacer scroll. Lighthouse lo mide antes del scroll y lo marca;
+  es un efecto de diseño y el texto se lee completo con lector de pantalla.
+
+### Código limpio
+- ESLint: de 10 problemas a **0**. TypeScript estricto: **0 errores**.
+- Sin `any`: el cotizador interno usa tipos genéricos (`Trip[K]`).
+- El marquee detiene su animación infinita al desmontarse (antes quedaba corriendo).
+- El número de WhatsApp se toma de `src/lib/whatsapp.ts` en vez de estar repetido.
+
+### Lo que Lighthouse marca y no es del código
+- "Best Practices" en local sale 57 porque Travelpayouts rechaza `localhost`
+  (error 403 en consola) y no hay https. En producción eso no pasa.
+- Cookies de terceros de Google Ads: son necesarias mientras uses remarketing.
+
+---
+
 ## 3. Acciones que te tocan a ti
 
 1. **Vercel → Environment Variables**: crea `GOOGLE_API_KEY` y `GOOGLE_PLACE_ID`

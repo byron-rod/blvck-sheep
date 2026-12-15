@@ -406,7 +406,7 @@ export default function SuccessPage() {
                       <Receipt className="h-4 w-4" />
                     </div>
                     <div>
-                      <p className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium">
+                      <p className="text-xs uppercase tracking-wider text-zinc-400 font-medium">
                         {content.receiptLabels.header[lang]}
                       </p>
                       <p className="text-xs text-zinc-500">
@@ -497,7 +497,7 @@ export default function SuccessPage() {
             </p>
 
             {isPreviewMode && (
-              <p className="mt-2 text-[11px] uppercase tracking-widest text-zinc-500">
+              <p className="mt-2 text-xs uppercase tracking-widest text-zinc-500">
                 Modo Vista Previa (Datos de ejemplo)
               </p>
             )}
@@ -531,7 +531,7 @@ export default function SuccessPage() {
                         <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 group-hover:text-white group-hover:border-zinc-700 group-hover:scale-105 transition-all duration-300">
                           <IconComponent className="h-6 w-6 stroke-[1.8]" />
                         </div>
-                        <span className="text-[11px] font-medium uppercase tracking-wider text-zinc-400 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800">
+                        <span className="text-xs font-medium uppercase tracking-wider text-zinc-400 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800">
                           {card.tag[lang]}
                         </span>
                       </div>

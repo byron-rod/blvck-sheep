@@ -1,12 +1,14 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { hotelsData } from "@/data/hotels";
 
-export const metadata = {
-  title: "Favorite Hotels - Black Sheep Shuttle Service",
+export const metadata = pageMetadata({
+  title: "Favorite Boutique Hotels in Guatemala",
   description:
-    "Explore our curated selection of Guatemala's most beautiful hotels and accommodations.",
-};
+    "Our curated selection of Guatemala's most beautiful hotels in Antigua, Lake Atitlán, El Paredón and Petén, with door-to-door shuttle transfers.",
+  path: "/hotels",
+});
 
 export default function HotelsIndexPage() {
   return (
@@ -17,7 +19,7 @@ export default function HotelsIndexPage() {
             Favorite Hotels
           </h1>
           <p className="text-zinc-400 text-lg md:text-xl font-light max-w-2xl">
-            A handpicked collection of Guatemala's most beautifully designed properties.
+            A handpicked collection of Guatemala&apos;s most beautifully designed properties.
           </p>
         </div>
 

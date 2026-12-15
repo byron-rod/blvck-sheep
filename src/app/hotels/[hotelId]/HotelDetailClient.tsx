@@ -58,8 +58,8 @@ export default function HotelDetailClient({ params }: Props) {
           <IoChevronBack className="text-xl group-hover:-translate-x-1 transition-transform" />
           Back
         </button>
-        <button onClick={handleShare} className="text-xl hover:opacity-70 transition-opacity pointer-events-auto">
-          <IoShareOutline />
+        <button type="button" onClick={handleShare} aria-label="Share" className="text-xl hover:opacity-70 transition-opacity pointer-events-auto">
+          <IoShareOutline aria-hidden="true" />
         </button>
       </nav>
 

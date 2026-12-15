@@ -253,7 +253,7 @@ export default function ItineraryDetailClient({ params }: Props) {
                     className="text-sm font-mono text-zinc-500 mb-4"
                     aria-hidden="true"
                   >
-                    {String(index + 1).padStart(2, "0")} // {stay.location}
+                    {String(index + 1).padStart(2, "0")} {"//"} {stay.location}
                   </span>
                   <h3 className="text-3xl md:text-4xl font-semibold mb-6">
                     {stay.name}

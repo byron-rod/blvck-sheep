@@ -67,7 +67,7 @@ export default function ItineraryCard({
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-black/30 to-transparent" />
 
         {duration && (
-          <span className="absolute top-4 left-4 text-[11px] uppercase tracking-[0.2em] font-medium bg-black/60 backdrop-blur-md border border-white/20 px-3 py-1.5 rounded-full text-zinc-200">
+          <span className="absolute top-4 left-4 text-xs uppercase tracking-[0.2em] font-medium bg-black/60 backdrop-blur-md border border-white/20 px-3 py-1.5 rounded-full text-zinc-200">
             {duration}
           </span>
         )}
@@ -102,7 +102,7 @@ export default function ItineraryCard({
               {highlights.map((item) => (
                 <li
                   key={item}
-                  className="text-[11px] uppercase tracking-wider text-zinc-400 bg-zinc-900/80 border border-zinc-800 px-3 py-1 rounded-full"
+                  className="text-xs uppercase tracking-wider text-zinc-400 bg-zinc-900/80 border border-zinc-800 px-3 py-1 rounded-full"
                 >
                   {item}
                 </li>

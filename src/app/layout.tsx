@@ -23,9 +23,6 @@ export const metadata: Metadata = {
     "Book reliable shared shuttles and 24/7 private transfers across Guatemala. Daily routes between Guatemala City Airport (GUA), Antigua, Lake Atitlán (Panajachel), El Paredón, and Lanquín (Semuc Champey). Travel differently in modern, comfortable vehicles.",
   keywords:
     "shuttles guatemala, guatemala shuttles, private transfers guatemala, shuttle from guatemala city airport to antigua, shuttle antigua to lake atitlan, shuttle to el paredon, lanquin semuc champey shuttle, tourist transportation guatemala, Blvck Sheep Shuttles",
-  alternates: {
-    canonical: "/",
-  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48" },

@@ -271,7 +271,7 @@ function Field({
         className
       )}
     >
-      <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-zinc-500">
+      <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-zinc-500">
         <span aria-hidden="true">{icon}</span>
         {label}
       </span>

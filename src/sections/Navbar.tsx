@@ -64,7 +64,7 @@ function LanguageToggle({ compact = false }: { compact?: boolean }) {
           aria-label={lang === "en" ? "Switch to English" : "Cambiar a Español"}
           className={twMerge(
             "relative z-10 rounded-full font-semibold uppercase tracking-widest transition-colors",
-            compact ? "px-2.5 py-1 text-[11px]" : "px-3 py-1.5 text-xs",
+            compact ? "px-2.5 py-1 text-xs" : "px-3 py-1.5 text-xs",
             activeLanguage === lang ? "text-black" : "text-zinc-400 hover:text-white"
           )}
         >

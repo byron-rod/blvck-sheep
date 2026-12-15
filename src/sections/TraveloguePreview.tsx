@@ -26,12 +26,12 @@ export default function TraveloguePreview({ posts, activeLanguage = "en" }: { po
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
         {/* Header */}
         <div className="flex flex-col items-center mb-16 text-center">
-           <h2 className="text-xs uppercase tracking-[0.3em] text-zinc-500 mb-4">
+           <p className="text-xs uppercase tracking-[0.3em] text-zinc-500 mb-4">
              {data.subtitle}
-           </h2>
-           <h3 className="text-5xl md:text-6xl font-light tracking-tight text-white mb-6">
+           </p>
+           <h2 className="text-5xl md:text-6xl font-light tracking-tight text-white mb-6">
              {data.title}
-           </h3>
+           </h2>
         </div>
 
         {/* Grid */}
@@ -59,9 +59,9 @@ export default function TraveloguePreview({ posts, activeLanguage = "en" }: { po
                      <span className="text-xs uppercase tracking-[0.2em] font-medium text-white block mb-2">
                        {post.category}
                      </span>
-                     <h4 className="text-2xl font-bold text-white tracking-tight mb-3 leading-tight group-hover:text-zinc-200 transition-colors">
+                     <h3 className="text-2xl font-bold text-white tracking-tight mb-3 leading-tight group-hover:text-zinc-200 transition-colors">
                        {post.title}
-                     </h4>
+                     </h3>
                      <div className="flex items-center gap-3 text-xs font-medium text-white/80 uppercase tracking-widest">
                        <span>{post.publishDate}</span>
                        <span className="w-1 h-1 rounded-full bg-white" />

@@ -28,7 +28,7 @@ export default function LanguageToggle({ className }: { className?: string }) {
           aria-pressed={activeLanguage === lang}
           aria-label={lang === "en" ? "Switch to English" : "Cambiar a Español"}
           className={twMerge(
-            "relative z-10 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors",
+            "relative z-10 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-widest transition-colors",
             activeLanguage === lang ? "text-black" : "text-zinc-400 hover:text-white"
           )}
         >

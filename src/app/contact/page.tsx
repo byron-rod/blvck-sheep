@@ -1,11 +1,16 @@
+import { pageMetadata } from "@/lib/seo";
 // src/app/contact/page.tsx
 import { Metadata } from "next";
 import ContactClient from "./ContactClient";
 
 // AHORA SÍ: Como este es un Server Component, la metadata funciona perfecto
 export const metadata: Metadata = {
-  title: "Contact Us | Blvck Sheep Shuttle Service",
-  description: "Contact Blvck Sheep for premium transportation, custom itineraries, and tourist services across Guatemala. Reach out via WhatsApp or Email.",
+  ...pageMetadata({
+    title: "Contact Us: WhatsApp & Email",
+    description:
+      "Contact Blvck Sheep for shuttles, private transfers, custom itineraries and tourist services across Guatemala. Reach us on WhatsApp or by email.",
+    path: "/contact",
+  }),
   keywords: "whatsapp, email, instagram, facebook, contact details, blvck sheep contact, guatemala tourist services",
 };
 
