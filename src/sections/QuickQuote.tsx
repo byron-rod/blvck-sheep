@@ -124,7 +124,7 @@ export default function QuickQuote({
             trackWhatsAppClick("quick_quote");
             window.open(whatsappHref, "_blank", "noopener,noreferrer");
           }}
-          className="mx-auto mt-12 max-w-3xl rounded-3xl border border-white/15 bg-zinc-950 p-5 md:p-8"
+          className="mx-auto mt-12 max-w-4xl rounded-3xl border border-white/15 bg-zinc-950 p-5 md:p-8"
         >
           <div role="radiogroup" aria-label={t.service} className="grid grid-cols-2 gap-1 rounded-full border border-white/10 p-1">
             {(["shared", "private"] as const).map((s) => (
@@ -145,8 +145,8 @@ export default function QuickQuote({
             ))}
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-7">
-            <Field label={t.from} icon={<MapPin className="size-3.5" />} className="col-span-2 md:col-span-1 lg:col-span-2">
+          <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-12">
+            <Field label={t.from} icon={<MapPin className="size-3.5" />} className="col-span-2 md:col-span-1 lg:col-span-4">
               <select value={from} onChange={(e) => setFrom(e.target.value)} className={inputClass}>
                 {origins.map((o) => (
                   <option key={o} value={o} className="bg-zinc-900">
@@ -155,7 +155,7 @@ export default function QuickQuote({
                 ))}
               </select>
             </Field>
-            <Field label={t.to} icon={<MapPin className="size-3.5" />} className="col-span-2 md:col-span-1 lg:col-span-2">
+            <Field label={t.to} icon={<MapPin className="size-3.5" />} className="col-span-2 md:col-span-1 lg:col-span-3">
               <select value={activeTo} onChange={(e) => setTo(e.target.value)} className={inputClass}>
                 {destinations.map((d) => (
                   <option key={d} value={d} className="bg-zinc-900">
@@ -164,7 +164,7 @@ export default function QuickQuote({
                 ))}
               </select>
             </Field>
-            <Field label={t.date} icon={<CalendarDays className="size-3.5" />} className="lg:col-span-2">
+            <Field label={t.date} icon={<CalendarDays className="size-3.5" />} className="lg:col-span-3">
               <input
                 type="date"
                 min={today}
@@ -173,7 +173,7 @@ export default function QuickQuote({
                 className={twMerge(inputClass, "[color-scheme:dark]")}
               />
             </Field>
-            <Field label={t.pax} icon={<Users className="size-3.5" />}>
+            <Field label={t.pax} icon={<Users className="size-3.5" />} className="lg:col-span-2">
               <select value={pax} onChange={(e) => setPax(Number(e.target.value))} className={inputClass}>
                 {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
                   <option key={n} value={n} className="bg-zinc-900">
@@ -210,7 +210,7 @@ export default function QuickQuote({
           </div>
         </form>
 
-        <div className="mx-auto mt-5 flex max-w-3xl flex-col items-center justify-between gap-2 text-xs text-zinc-500 md:flex-row">
+        <div className="mx-auto mt-5 flex max-w-4xl flex-col items-center justify-between gap-2 text-xs text-zinc-500 md:flex-row">
           <p>{t.note}</p>
           <div className="flex shrink-0 gap-4 whitespace-nowrap">
             {showAllRoutesLink && (
