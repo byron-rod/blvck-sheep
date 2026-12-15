@@ -1,5 +1,6 @@
 "use client";
 
+import LanguageToggle from "@/components/LanguageToggle";
 import Image from "next/image";
 import React, { use } from "react";
 import { motion } from "framer-motion";
@@ -50,7 +51,7 @@ export default function ItineraryDetailClient({ params }: Props) {
   const resolvedParams = use(params);
   const { id } = resolvedParams;
   const router = useRouter();
-  const { activeLanguage, setActiveLanguage } = useLanguage();
+  const { activeLanguage } = useLanguage();
 
   const normalizedId = id.replace(/-es$/, "");
   const t = uiText[activeLanguage];
@@ -183,43 +184,7 @@ export default function ItineraryDetailClient({ params }: Props) {
               </div>
 
               {/* Language Toggle */}
-              <nav
-                aria-label={
-                  activeLanguage === "en"
-                    ? "Language selector"
-                    : "Selector de idioma"
-                }
-                className="relative flex items-center bg-zinc-900/70 backdrop-blur-md p-1 rounded-full border border-zinc-800 self-start md:self-auto shrink-0"
-              >
-                {(["en", "es"] as const).map((lang) => (
-                  <button
-                    key={lang}
-                    onClick={() => setActiveLanguage(lang)}
-                    aria-label={
-                      lang === "en" ? "Switch to English" : "Cambiar a Español"
-                    }
-                    aria-pressed={activeLanguage === lang}
-                    className={`relative px-6 py-2.5 text-sm font-medium uppercase tracking-widest rounded-full transition-colors z-10 ${
-                      activeLanguage === lang
-                        ? "text-black"
-                        : "text-zinc-400 hover:text-white"
-                    }`}
-                  >
-                    {activeLanguage === lang && (
-                      <motion.div
-                        layoutId={`active-lang-itinerary-detail-${lang}`}
-                        className="absolute inset-0 bg-white rounded-full -z-10"
-                        transition={{
-                          type: "spring",
-                          stiffness: 400,
-                          damping: 30,
-                        }}
-                      />
-                    )}
-                    {lang === "en" ? "ENG" : "ESP"}
-                  </button>
-                ))}
-              </nav>
+              <LanguageToggle />
             </div>
           </motion.div>
         </div>

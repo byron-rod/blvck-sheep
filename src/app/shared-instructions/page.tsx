@@ -1,6 +1,8 @@
 "use client";
 
+import LanguageToggle from "@/components/LanguageToggle";
 import { useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Clock,
@@ -16,7 +18,7 @@ type Lang = "en" | "es";
 type Tab = "process" | "locations";
 
 export default function SharedInstructionsPage() {
-  const [lang, setLang] = useState<Lang>("en");
+  const { activeLanguage: lang } = useLanguage();
   const [activeTab, setActiveTab] = useState<Tab>("process");
 
   const tabs: { id: Tab; label: Record<Lang, string> }[] = [
@@ -41,26 +43,7 @@ export default function SharedInstructionsPage() {
         
         {/* Top Bar: Language Toggle */}
         <div className="flex justify-end mb-12">
-          <div className="relative flex items-center bg-zinc-900/50 p-1 rounded-full border border-zinc-800 shrink-0 shadow-lg backdrop-blur-md">
-            {(["en", "es"] as const).map((l) => (
-              <button
-                key={l}
-                onClick={() => setLang(l)}
-                className={`relative px-6 py-2.5 text-sm font-medium uppercase tracking-widest rounded-full transition-colors z-10 ${
-                  lang === l ? "text-black" : "text-zinc-400 hover:text-white"
-                }`}
-              >
-                {lang === l && (
-                  <motion.div
-                    layoutId="active-lang-shared"
-                    className="absolute inset-0 bg-white rounded-full -z-10"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                  />
-                )}
-                {l === "en" ? "ENG" : "ESP"}
-              </button>
-            ))}
-          </div>
+          <LanguageToggle />
         </div>
 
         {/* Hero Section */}

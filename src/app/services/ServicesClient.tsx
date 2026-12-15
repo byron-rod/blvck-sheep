@@ -1,5 +1,6 @@
 "use client";
 
+import LanguageToggle from "@/components/LanguageToggle";
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -24,13 +25,12 @@ import {
   ArrowRight,
   Check,
 } from "lucide-react";
-import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import QuickQuote from "@/sections/QuickQuote";
 
 export default function ServicesClient() {
   const router = useRouter();
-  const { activeLanguage, setActiveLanguage } = useLanguage();
+  const { activeLanguage } = useLanguage();
   const [selectedOrigin, setSelectedOrigin] = useState<string>("all");
 
   const locationLabels: Record<string, { en: string; es: string; hub: string }> = {
@@ -144,28 +144,7 @@ export default function ServicesClient() {
 
       {/* Language Toggle */}
       <div className="w-full pt-32 px-6 md:px-12 max-w-7xl mx-auto flex justify-end relative z-40">
-        <div className="relative flex items-center bg-zinc-900/50 p-1 rounded-full border border-zinc-800 self-start md:self-auto shrink-0">
-          {(["en", "es"] as const).map((lang) => (
-            <button
-              key={lang}
-              onClick={() => setActiveLanguage(lang)}
-              className={`relative px-6 py-2.5 text-sm font-medium uppercase tracking-widest rounded-full transition-colors z-10 ${
-                activeLanguage === lang
-                  ? "text-black"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              {activeLanguage === lang && (
-                <motion.div
-                  layoutId="active-lang-services"
-                  className="absolute inset-0 bg-white rounded-full -z-10"
-                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                />
-              )}
-              {lang === "en" ? "ENG" : "ESP"}
-            </button>
-          ))}
-        </div>
+        <LanguageToggle />
       </div>
 
       {/* 1. Cinematic Hero Section */}

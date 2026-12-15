@@ -1,5 +1,6 @@
 "use client";
 
+import LanguageToggle from "@/components/LanguageToggle";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -7,7 +8,7 @@ import { journalData } from "@/data/journal";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function JournalClient() {
-  const { activeLanguage, setActiveLanguage } = useLanguage();
+  const { activeLanguage } = useLanguage();
 
   const filteredPosts = journalData.filter(post => post.language === activeLanguage);
 
@@ -28,28 +29,7 @@ export default function JournalClient() {
         </div>
 
         {/* Toggle Button */}
-        <nav aria-label={activeLanguage === "en" ? "Language selector" : "Selector de idioma"} className="relative flex items-center bg-zinc-900/50 p-1 rounded-full border border-zinc-800 self-start md:self-auto shrink-0">
-          {(["en", "es"] as const).map((lang) => (
-            <button
-              key={lang}
-              onClick={() => setActiveLanguage(lang)}
-              aria-label={lang === "en" ? "Switch to English" : "Cambiar a Español"}
-              aria-pressed={activeLanguage === lang}
-              className={`relative px-6 py-2.5 text-sm font-medium uppercase tracking-widest rounded-full transition-colors z-10 ${
-                activeLanguage === lang ? "text-black" : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              {activeLanguage === lang && (
-                <motion.div
-                  layoutId="active-lang-journal" // ACTUALIZADO: Para no chocar con itinerarios
-                  className="absolute inset-0 bg-white rounded-full -z-10"
-                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                />
-              )}
-              {lang === "en" ? "ENG" : "ESP"}
-            </button>
-          ))}
-        </nav>
+        <LanguageToggle />
       </header>
 
       <section aria-labelledby="journal-heading">

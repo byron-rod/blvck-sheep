@@ -1,5 +1,6 @@
 "use client";
 
+import LanguageToggle from "@/components/LanguageToggle";
 import { motion, AnimatePresence } from "framer-motion";
 import ItineraryCard from "@/components/ItineraryCard";
 import { itinerariesData } from "@/data/itineraries";
@@ -8,7 +9,7 @@ import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function ItinerariesPage() {
-  const { activeLanguage, setActiveLanguage } = useLanguage();
+  const { activeLanguage } = useLanguage();
 
   const filteredItineraries = itinerariesData.filter(
     (item) => item.language === activeLanguage
@@ -39,37 +40,7 @@ export default function ItinerariesPage() {
           </div>
 
           {/* Toggle Language */}
-          <nav
-            aria-label={
-              activeLanguage === "en" ? "Language selector" : "Selector de idioma"
-            }
-            className="relative flex items-center bg-zinc-900/50 p-1 rounded-full border border-zinc-800 self-start md:self-auto shrink-0"
-          >
-            {(["en", "es"] as const).map((lang) => (
-              <button
-                key={lang}
-                onClick={() => setActiveLanguage(lang)}
-                aria-label={
-                  lang === "en" ? "Switch to English" : "Cambiar a Español"
-                }
-                aria-pressed={activeLanguage === lang}
-                className={`relative px-6 py-2.5 text-sm font-medium uppercase tracking-widest rounded-full transition-colors z-10 ${
-                  activeLanguage === lang
-                    ? "text-black"
-                    : "text-zinc-400 hover:text-white"
-                }`}
-              >
-                {activeLanguage === lang && (
-                  <motion.div
-                    layoutId="active-lang-itineraries"
-                    className="absolute inset-0 bg-white rounded-full -z-10"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                  />
-                )}
-                {lang === "en" ? "ENG" : "ESP"}
-              </button>
-            ))}
-          </nav>
+          <LanguageToggle />
         </header>
 
         {/* GRID DE ITINERARIOS */}
