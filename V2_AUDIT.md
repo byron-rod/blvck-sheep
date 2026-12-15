@@ -63,8 +63,9 @@ Branch: `v2.0-redesign` · Fecha: 2026-12-14
 ### Hero (se mantiene el estilo all-black original)
 - Mismo diseño minimalista sobre negro, sin imágenes de fondo.
 - Toques modernos: título más grande y con tracking más cerrado, punto animado en
-  el badge, flecha en el CTA, link secundario "Cotiza al instante" que baja al
-  cotizador, y una franja discreta con las rutas diarias.
+  el badge, flecha en el CTA y una franja discreta con las rutas principales.
+- El selector ENG/ESP del hero solo aparece en celular; en pantallas grandes ya
+  está en el navbar.
 
 ### Cotizador instantáneo (`src/sections/QuickQuote.tsx`)
 - Sección propia, justo debajo de "Servicios" en el home, y también en `/services`.
@@ -74,12 +75,9 @@ Branch: `v2.0-redesign` · Fecha: 2026-12-14
   actualizar `data/pricing.ts` actualiza el cotizador, la tabla y el admin.
 - El botón abre WhatsApp con el mensaje ya armado (ruta, fecha, pax, tipo).
 
-### Botón flotante de WhatsApp
-- Aparece al hacer scroll en todas las páginas (excepto `/admin`), bilingüe.
-
 ### Medición
 - Cada clic a WhatsApp envía un evento `whatsapp_click` a GA4 / Google Ads con su
-  ubicación (`hero_cta`, `quick_quote`, `quick_quote_custom_route`, `floating_button`).
+  ubicación (`hero_cta`, `quick_quote`, `quick_quote_custom_route`).
   Se puede marcar como conversión en GA4.
 
 ### Orden del home

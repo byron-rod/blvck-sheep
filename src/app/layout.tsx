@@ -5,7 +5,6 @@ import Navbar from "@/sections/Navbar";
 import Footer from "@/sections/Footer";
 import Script from "next/script";
 import { LanguageProvider } from "@/context/LanguageContext";
-import WhatsAppFloat from "@/components/WhatsAppFloat";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -280,7 +279,6 @@ export default function RootLayout({
           </main>
           
           <Footer />
-          <WhatsAppFloat />
         </LanguageProvider>
       </body>
     </html>

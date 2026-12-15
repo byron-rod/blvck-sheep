@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { WHATSAPP_NUMBER, trackWhatsAppClick } from "@/lib/whatsapp";
 
 const content = {
@@ -11,10 +11,9 @@ const content = {
     subtitle: "Guatemala Shuttles",
     highlight: " & Private Transfers",
     cta: "Book Your Ride Now",
-    quote: "Get an instant quote",
     message: "Hi, I would like to book a ride!",
     routesLabel: "Daily routes",
-    routes: ["Airport (GUA)", "Antigua", "Lake Atitlán", "El Paredón", "Semuc Champey", "Flores"],
+    routes: ["Airport (GUA)", "Antigua", "Lake Atitlán", "Semuc Champey"],
   },
   es: {
     badge: "Explora Guatemala con Comodidad",
@@ -22,10 +21,9 @@ const content = {
     subtitle: "Shuttles en Guatemala",
     highlight: " y Transporte Privado",
     cta: "Reserva Tu Viaje Ahora",
-    quote: "Cotiza al instante",
     message: "¡Hola, me gustaría reservar un viaje!",
     routesLabel: "Rutas diarias",
-    routes: ["Aeropuerto (GUA)", "Antigua", "Lago de Atitlán", "El Paredón", "Semuc Champey", "Flores"],
+    routes: ["Aeropuerto (GUA)", "Antigua", "Lago de Atitlán", "Semuc Champey"],
   },
 };
 
@@ -95,22 +93,12 @@ export default function Hero({
                   aria-hidden="true"
                 />
               </a>
-              <a
-                href="#quote"
-                className="group inline-flex items-center gap-2 font-medium text-zinc-400 transition-colors hover:text-white"
-              >
-                {t.quote}
-                <ArrowDown
-                  className="size-4 transition-transform duration-300 group-hover:translate-y-0.5"
-                  aria-hidden="true"
-                />
-              </a>
             </motion.div>
           </div>
 
           <nav
             aria-label={activeLanguage === "en" ? "Language selector" : "Selector de idioma"}
-            className="relative flex shrink-0 items-center self-start rounded-full border border-zinc-800 bg-zinc-900/50 p-1 md:self-auto"
+            className="relative flex shrink-0 items-center self-start rounded-full border border-zinc-800 bg-zinc-900/50 p-1 md:hidden"
           >
             {(["en", "es"] as const).map((lang) => (
               <button
@@ -145,10 +133,10 @@ export default function Hero({
           <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.25em] text-zinc-600">
             {t.routesLabel}
           </span>
-          <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-zinc-400">
+          <ul className="grid grid-cols-2 gap-y-1.5 text-zinc-400 md:flex md:flex-wrap md:gap-x-5">
             {t.routes.map((r, i) => (
               <li key={r} className="flex items-center gap-5">
-                {i > 0 && <span className="text-zinc-700" aria-hidden="true">✶</span>}
+                {i > 0 && <span className="hidden text-zinc-700 md:inline" aria-hidden="true">✶</span>}
                 {r}
               </li>
             ))}
