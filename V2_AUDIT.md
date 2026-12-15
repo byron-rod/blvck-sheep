@@ -52,9 +52,9 @@ Branch: `v2.0-redesign` · Fecha: 2026-12-14
   `Disallow` en robots.txt para `/admin/`, `/api/` y `/success`.
 - Headers de seguridad básicos (`nosniff`, `X-Frame-Options`, `Referrer-Policy`,
   `Permissions-Policy`).
-- La API key de Google Places usaba prefijo `NEXT_PUBLIC_` (Next.js puede meter esas
-  variables en el JavaScript público). → El código ahora lee primero
-  `GOOGLE_API_KEY` / `GOOGLE_PLACE_ID` y usa la variable vieja como respaldo.
+- Código de reseñas de Google eliminado (`src/api/reviews.ts` y `/api/reviews`):
+  ninguna página lo usaba (las reseñas del sitio son datos propios en
+  `src/sections/Reviews.tsx`) y en producción `/api/reviews` respondía error 500.
 
 ---
 
@@ -146,9 +146,9 @@ imágenes sin optimizar). En v2 las páginas quedan entre 87 y 92 de rendimiento
 
 ## 3. Acciones que te tocan a ti
 
-1. **Vercel → Environment Variables**: crea `GOOGLE_API_KEY` y `GOOGLE_PLACE_ID`
-   (mismos valores) y luego borra las versiones `NEXT_PUBLIC_`. Rota la key si
-   alguna vez estuvo expuesta, y restríngela a la Places API.
+1. **Vercel → Environment Variables**: si existen `NEXT_PUBLIC_GOOGLE_API_KEY` o
+   `NEXT_PUBLIC_GOOGLE_PLACE_ID`, bórralas (ya no se usan). En Google Cloud,
+   desactiva esa API key.
 2. **GA4**: marca el evento `whatsapp_click` como conversión.
 3. Revisa el **preview de Vercel** de este branch antes de hacer merge.
 
