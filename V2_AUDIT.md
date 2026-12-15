@@ -137,8 +137,9 @@ imágenes sin optimizar). En v2 las páginas quedan entre 87 y 92 de rendimiento
 - El número de WhatsApp se toma de `src/lib/whatsapp.ts` en vez de estar repetido.
 
 ### Lo que Lighthouse marca y no es del código
-- "Best Practices" en local sale 57 porque Travelpayouts rechaza `localhost`
-  (error 403 en consola) y no hay https. En producción eso no pasa.
+- **Travelpayouts eliminado:** el script cargaba en todas las páginas sin generar
+  ingresos y llenaba la consola de errores. Los 4 botones de eSIM de los artículos
+  ahora llevan directo a `airalo.com/guatemala-esim`.
 - Cookies de terceros de Google Ads: son necesarias mientras uses remarketing.
 
 ---
